@@ -228,11 +228,15 @@
 
 html {
   font-size: var(--font-size);
+  overscroll-behavior: none;
+  overflow: hidden;
 }
 
 body {
   font-family: 'Rubik', sans-serif;
   font-style: normal;
+  overscroll-behavior: none;
+  overflow: hidden;
 }
 
 /* Responsive fixes for the imported Figma design */

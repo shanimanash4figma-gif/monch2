@@ -1289,6 +1289,26 @@ function ComponentShowcase() {
     disabled: { backgroundColor: "#f1f5fb", border: "1px solid #e8edf5", opacity: 0.6 },
   };
 
+  /* ── InfoLinkButton ── */
+  const [infoState, setInfoState] = useState<BtnState>("default");
+  const infoStyles: Record<BtnState, React.CSSProperties> = {
+    default:  { backgroundColor: "#FFFFFF", border: "0.56px solid #C3CFE7" },
+    hover:    { backgroundColor: "#f1f5fb", border: "0.56px solid #0068f5" },
+    active:   { backgroundColor: "#f1f5fb", border: "0.56px solid #0068f5" },
+    disabled: { backgroundColor: "#f9fafb", border: "0.56px solid #C3CFE7", opacity: 0.5 },
+    focus:    { backgroundColor: "#FFFFFF", border: "0.56px solid #0068f5", outline: "2px solid #0068f5", outlineOffset: "2px" },
+  };
+
+  /* ── CtaPrimaryButton ── */
+  const [ctaState, setCtaState] = useState<BtnState>("default");
+  const ctaStyles: Record<BtnState, React.CSSProperties> = {
+    default:  { backgroundColor: "#0068f5", color: "white" },
+    hover:    { backgroundColor: "#0057cc", color: "white" },
+    active:   { backgroundColor: "#0045a3", color: "white" },
+    disabled: { backgroundColor: "#f0f3f6", color: "#8596af", cursor: "not-allowed" },
+    focus:    { backgroundColor: "#0068f5", color: "white", outline: "2px solid #0068f5", outlineOffset: "2px" },
+  };
+
   return (
     <div className="space-y-5" dir="rtl">
 
@@ -1650,6 +1670,98 @@ function ComponentShowcase() {
         ]} />
       </CompBlock>
 
+      {/* ── InfoLinkButton ── */}
+      <CompBlock title="InfoLinkButton — כפתור לינק לדף מידע" note="S3 results · a[href][target=_blank] · RTL">
+        <div className="flex items-center gap-3 flex-wrap mb-4">
+          {(["default","hover","focus"] as BtnState[]).map(s =>
+            <StateLabel key={s} state={s} active={infoState === s} onClick={() => setInfoState(s)} />
+          )}
+        </div>
+        <div className="flex items-center justify-center bg-[#f1f5fb] rounded-[10px] p-8 mb-1">
+          <a
+            href="#"
+            style={{
+              ...infoStyles[infoState],
+              display: "flex", alignItems: "center", gap: 12,
+              width: "100%", maxWidth: 643, height: 48,
+              borderRadius: 8, padding: "0 16px",
+              textDecoration: "none", cursor: "pointer",
+              transition: "all 0.15s",
+            }}
+            dir="rtl"
+            onClick={e => e.preventDefault()}
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style={{ opacity: 0.5, flexShrink: 0 }}>
+              <path d="M8 2C7.63133 2 7.33333 2.29867 7.33333 2.66667C7.33333 3.03467 7.63133 3.33333 8 3.33333H12C12.368 3.33333 12.6667 3.63267 12.6667 4V12C12.6667 12.3673 12.368 12.6667 12 12.6667H4C3.632 12.6667 3.33333 12.3673 3.33333 12V8C3.33333 7.632 3.03533 7.33333 2.66667 7.33333C2.298 7.33333 2 7.632 2 8V12C2 13.1027 2.89733 14 4 14H12C13.1027 14 14 13.1027 14 12V4C14 2.89733 13.1027 2 12 2H8ZM5.32993 2L2.66527 2.01333C2.2986 2.01533 2.00193 2.31267 2.00193 2.67933L1.99993 5.33267C1.99993 5.70133 2.29793 6 2.66593 6C3.0346 6 3.33327 5.702 3.33327 5.334L3.33393 4.27667L7.5286 8.47133C7.6586 8.60133 7.82927 8.66667 7.99993 8.66667C8.1706 8.66667 8.34127 8.60133 8.47127 8.47133C8.73193 8.21067 8.73193 7.78933 8.47127 7.52867L4.28127 3.33867L5.3366 3.33333C5.70527 3.33133 6.00193 3.03133 5.99993 2.66333C5.99793 2.296 5.69993 2 5.33327 2H5.32993Z" fill="#0068F5"/>
+            </svg>
+            <span style={{ fontFamily: "Rubik,sans-serif", fontSize: 16, fontWeight: 500, color: "#0068f5", textDecoration: "underline", flex: 1, textAlign: "right" }}>
+              סיוע בשכר דירה - מדריך
+            </span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ flexShrink: 0, opacity: 0.6 }}>
+              <path d="M11.4457 0.81755H4.08775C3.6541 0.81755 3.2382 0.989824 2.93156 1.29646C2.62492 1.6031 2.45265 2.019 2.45265 2.45265V15.5335C2.45265 15.9671 2.62492 16.383 2.93156 16.6897C3.2382 16.9963 3.6541 17.1686 4.08775 17.1686H13.8984C14.332 17.1686 14.7479 16.9963 15.0546 16.6897C15.3612 16.383 15.5335 15.9671 15.5335 15.5335V4.9053L11.4457 0.81755Z" stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4"/>
+              <path d="M10.6281 0.81755V4.08775C10.6281 4.5214 10.8004 4.9373 11.107 5.24394C11.4137 5.55058 11.8296 5.72285 12.2632 5.72285H15.5335" stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4"/>
+              <path d="M7.35795 6.5404H5.72285M12.2632 9.8106H5.72285M12.2632 13.0808H5.72285" stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4"/>
+            </svg>
+          </a>
+        </div>
+        <TokenGrid tokens={[
+          { label: "BG Default", value: "#FFFFFF", color: "#FFFFFF" },
+          { label: "BG Hover", value: "#f1f5fb", color: "#f1f5fb" },
+          { label: "Border Default", value: "0.56px solid #C3CFE7", color: "#C3CFE7" },
+          { label: "Border Hover/Focus", value: "0.56px solid #0068f5", color: "#0068f5" },
+          { label: "Height", value: "48px" },
+          { label: "Radius", value: "8px" },
+          { label: "Padding", value: "0 16px" },
+          { label: "Gap", value: "12px" },
+          { label: "Label font", value: "Rubik 16px / 500" },
+          { label: "Label color", value: "#0068f5 + underline", color: "#0068f5" },
+          { label: "Focus ring", value: "2px #0068f5 +2px" },
+          { label: "Icon/External", value: "14×14 · RTL · opacity 0.5" },
+          { label: "Icon/Document", value: "18×18 · opacity 0.6" },
+        ]} />
+      </CompBlock>
+
+      {/* ── CtaPrimaryButton ── */}
+      <CompBlock title="CtaPrimaryButton — כפתור הגשת פניה" note="S3 results · a[href][target=_blank] · full-width">
+        <div className="flex items-center gap-3 flex-wrap mb-4">
+          {(["default","hover","active","disabled","focus"] as BtnState[]).map(s =>
+            <StateLabel key={s} state={s} active={ctaState === s} onClick={() => setCtaState(s)} />
+          )}
+        </div>
+        <div className="flex items-center justify-center bg-[#f1f5fb] rounded-[10px] p-8 mb-1">
+          <button
+            style={{
+              ...ctaStyles[ctaState],
+              display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 12,
+              width: "100%", maxWidth: 643, height: 50,
+              borderRadius: 8, padding: "0 24px",
+              border: "none", fontFamily: "Rubik,sans-serif", fontSize: 14, fontWeight: 500,
+              transition: "background-color 0.15s",
+            }}
+            disabled={ctaState === "disabled"}
+          >
+            <span>להגשת פניה בנושא סיוע בדיור | בדיקת זכאות לסיוע בשכר דירה</span>
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+              <path d="M8 2C7.63133 2 7.33333 2.29867 7.33333 2.66667C7.33333 3.03467 7.63133 3.33333 8 3.33333H12C12.368 3.33333 12.6667 3.63267 12.6667 4V12C12.6667 12.3673 12.368 12.6667 12 12.6667H4C3.632 12.6667 3.33333 12.3673 3.33333 12V8C3.33333 7.632 3.03533 7.33333 2.66667 7.33333C2.298 7.33333 2 7.632 2 8V12C2 13.1027 2.89733 14 4 14H12C13.1027 14 14 13.1027 14 12V4C14 2.89733 13.1027 2 12 2H8ZM5.32993 2L2.66527 2.01333C2.2986 2.01533 2.00193 2.31267 2.00193 2.67933L1.99993 5.33267C1.99993 5.70133 2.29793 6 2.66593 6C3.0346 6 3.33327 5.702 3.33327 5.334L3.33393 4.27667L7.5286 8.47133C7.6586 8.60133 7.82927 8.66667 7.99993 8.66667C8.1706 8.66667 8.34127 8.60133 8.47127 8.47133C8.73193 8.21067 8.73193 7.78933 8.47127 7.52867L4.28127 3.33867L5.3366 3.33333C5.70527 3.33133 6.00193 3.03133 5.99993 2.66333C5.99793 2.296 5.69993 2 5.33327 2H5.32993Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <TokenGrid tokens={[
+          { label: "BG Default", value: "#0068f5", color: "#0068f5" },
+          { label: "BG Hover", value: "#0057cc", color: "#0057cc" },
+          { label: "BG Pressed", value: "#0045a3", color: "#0045a3" },
+          { label: "BG Disabled", value: "#f0f3f6", color: "#f0f3f6" },
+          { label: "Text Default", value: "white" },
+          { label: "Text Disabled", value: "#8596af", color: "#8596af" },
+          { label: "Height", value: "50px" },
+          { label: "Radius", value: "8px" },
+          { label: "Font", value: "Rubik 14px / 500" },
+          { label: "Width", value: "100% (full card width)" },
+          { label: "Focus ring", value: "2px #0068f5 +2px" },
+          { label: "Icon", value: "18×18 · external link · RTL" },
+        ]} />
+      </CompBlock>
+
     </div>
   );
 }
@@ -1960,8 +2072,437 @@ const NAV_SECTIONS = [
   { id: "icons", label: "✦ אייקונים" },
   { id: "components", label: "⬜ קומפוננטות" },
   { id: "screens", label: "🖥 מסכים + Frames" },
+  { id: "figma", label: "◈ Figma Handoff" },
   { id: "notes", label: "⚙️ הנחיות Dev" },
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ─── FIGMA HANDOFF — SCREEN 1 ───────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+
+interface FigmaLayer {
+  name: string;
+  type: "frame" | "component" | "group" | "text" | "rect" | "image" | "vector";
+  children?: FigmaLayer[];
+  note?: string;
+}
+const LAYER_ICON: Record<FigmaLayer["type"], string> = {
+  frame: "⬚", component: "◈", group: "⊞", text: "T", rect: "□", image: "⬜", vector: "✦",
+};
+const LAYER_COLOR: Record<FigmaLayer["type"], string> = {
+  frame: "#90caf9", component: "#A78BFA", group: "#7a93b8", text: "#FDBA74",
+  rect: "#86EFAC", image: "#6EE7B7", vector: "#93C5FD",
+};
+
+function FigmaLayerRow({ layer, depth }: { layer: FigmaLayer; depth: number }) {
+  const [open, setOpen] = useState(true);
+  const hasKids = !!(layer.children?.length);
+  return (
+    <>
+      <div
+        className="flex items-center gap-1.5 hover:bg-white/5 rounded px-1.5 py-[2px] cursor-pointer select-none"
+        style={{ paddingRight: `${6 + depth * 14}px` }}
+        onClick={() => hasKids && setOpen(o => !o)}
+      >
+        <span className="w-3 shrink-0 text-[9px] text-[#4a5e78]">{hasKids ? (open ? "▾" : "▸") : ""}</span>
+        <span className="text-[10px] shrink-0 font-mono" style={{ color: LAYER_COLOR[layer.type] }}>{LAYER_ICON[layer.type]}</span>
+        <span className="text-[11px] text-[#e2e8f0] font-['Rubik',sans-serif] flex-1 truncate">{layer.name}</span>
+        {layer.note && <span className="text-[9px] text-[#4a6080] font-mono shrink-0 ml-1">{layer.note}</span>}
+      </div>
+      {open && hasKids && layer.children!.map((c, i) => <FigmaLayerRow key={i} layer={c} depth={depth + 1} />)}
+    </>
+  );
+}
+
+const screen1Layers: FigmaLayer = {
+  name: "S1 / מסך פתיחה", type: "frame", note: "390×844 mob | 1440×900 desk",
+  children: [
+    {
+      name: "Gov Header", type: "component", note: "H:65px | AutoLayout H | space-between",
+      children: [
+        { name: "Gov Logo", type: "vector", note: "~120×53px | multi-path SVG" },
+        { name: "Nav Links", type: "group", children: [
+          { name: "Design System Link", type: "text", note: "hidden on mobile" },
+          { name: "Feedback Link", type: "text", note: "hidden on mobile" },
+          { name: "לאזור האישי", type: "text" },
+          { name: "עברית", type: "text" },
+        ]},
+      ],
+    },
+    {
+      name: "Page Header", type: "component", note: "mx:32px | bg:#EAF0F8 | r:10",
+      children: [
+        { name: "Avatar Icon", type: "component", note: "42×42px | circle | gradient fill" },
+        { name: "Text Stack", type: "group", children: [
+          { name: "Ministry Label", type: "text", note: "Rubik 11px/400 #7a93b8" },
+          { name: "Page Title", type: "text", note: "Rubik 16px/500 #0c3058" },
+        ]},
+        { name: "Building Photo", type: "image", note: "60×60px | r:8px" },
+      ],
+    },
+    {
+      name: "Card", type: "component", note: "r:16 | px:40 py:32 | shadow/card",
+      children: [
+        { name: "AI Icon", type: "component", note: "52×52px | circle | gradient | shadow/icon" },
+        { name: "Screen Title", type: "text", note: "Rubik 24px/700 #0c3058 | center" },
+        { name: "Subtitle", type: "text", note: "Rubik 16px/300 #4a5e78 | center" },
+        {
+          name: "Search Container", type: "component", note: "bg:#f9fafb | r:10 | border:#d1d9e6",
+          children: [
+            { name: "Textarea", type: "rect", note: "Rubik 16px | placeholder #a0aec0 | min-h:48" },
+            { name: "Divider", type: "rect", note: "1px solid #e8eaed | w:100%" },
+            { name: "Bottom Row", type: "group", note: "AutoLayout H | space-between", children: [
+              { name: "Char Counter", type: "text", note: "Rubik 12px #9aadcc" },
+              { name: "Search Button", type: "component", note: "H:38px | r:7 | bg #0068f5 | disabled state" },
+            ]},
+          ],
+        },
+        {
+          name: "Quick Topics", type: "group",
+          children: [
+            { name: "Section Label", type: "text", note: "Rubik 13px #7a93b8" },
+            { name: "Topics Grid", type: "group", note: "2-col grid | gap:10px", children: [
+              { name: "Topic Card / Default", type: "component", note: "bg white | r:8 | border #e0e0e0" },
+              { name: "Topic Card / Hover", type: "component", note: "bg #F0F7FF | border #0068f5" },
+              { name: "Topic Card / Default", type: "component" },
+              { name: "Topic Card / Default", type: "component" },
+            ]},
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const s1AutoLayouts = [
+  { comp: "Gov Header", dir: "H", gap: "—", pad: "0 32px (mob: 0 16px)", align: "Center", justify: "Space between", w: "Fill", h: "65px Fixed" },
+  { comp: "Page Header", dir: "H", gap: "12px", pad: "14px 20px", align: "Center", justify: "Space between", w: "Fill", h: "Hug" },
+  { comp: "Avatar Icon (circle)", dir: "H", gap: "—", pad: "—", align: "Center", justify: "Center", w: "42px Fixed", h: "42px Fixed" },
+  { comp: "Card", dir: "V", gap: "24px", pad: "32px 40px (mob: 20px)", align: "Center", justify: "Auto", w: "Fill (max-w:780)", h: "Hug" },
+  { comp: "Search Container", dir: "V", gap: "12px", pad: "16px", align: "Stretch", justify: "Auto", w: "Fill", h: "Hug" },
+  { comp: "Bottom Row", dir: "H", gap: "—", pad: "8px 0 0 0", align: "Center", justify: "Space between", w: "Fill", h: "Hug" },
+  { comp: "Search Button", dir: "H", gap: "8px", pad: "0 20px", align: "Center", justify: "Center", w: "Hug", h: "38px Fixed" },
+  { comp: "Quick Topics Grid", dir: "H", gap: "10px", pad: "0", align: "Start", justify: "Auto (wrap)", w: "Fill", h: "Hug" },
+  { comp: "Topic Card", dir: "H", gap: "8px", pad: "12px 16px (mob: 12px)", align: "Center", justify: "Space between", w: "Fill", h: "Hug" },
+];
+
+const s1TextStyles = [
+  { name: "Title/H1-Bold-24", family: "Rubik", weight: "700 Bold", sizeMob: "20px", sizeDesk: "24px", lhMob: "30px", lhDesk: "36px", color: "#0c3058", usedFor: "Screen title" },
+  { name: "Subtitle/Light-16", family: "Rubik", weight: "300 Light", sizeMob: "14px", sizeDesk: "16px", lhMob: "22px", lhDesk: "25px", color: "#4a5e78", usedFor: "Subtitle" },
+  { name: "PageHeader/Medium-16", family: "Rubik", weight: "500 Medium", sizeMob: "14px", sizeDesk: "16px", lhMob: "auto", lhDesk: "auto", color: "#0c3058", usedFor: "Page header title" },
+  { name: "Label/Regular-11", family: "Rubik", weight: "400 Regular", sizeMob: "11px", sizeDesk: "11px", lhMob: "auto", lhDesk: "auto", color: "#7a93b8", usedFor: "Ministry sub-label" },
+  { name: "Nav/Regular-16", family: "Rubik", weight: "400 Regular", sizeMob: "14px", sizeDesk: "16px", lhMob: "auto", lhDesk: "auto", color: "#FFFFFF", usedFor: "Header nav text" },
+  { name: "Search/Placeholder-16", family: "Rubik", weight: "400 Regular", sizeMob: "15px", sizeDesk: "16px", lhMob: "auto", lhDesk: "auto", color: "#a0aec0", usedFor: "Textarea placeholder" },
+  { name: "Button/Medium-14", family: "Rubik", weight: "500 Medium", sizeMob: "14px", sizeDesk: "14px", lhMob: "auto", lhDesk: "auto", color: "#FFFFFF", usedFor: "Search button" },
+  { name: "Section/Label-13", family: "Rubik", weight: "400 Regular", sizeMob: "13px", sizeDesk: "13px", lhMob: "auto", lhDesk: "auto", color: "#7a93b8", usedFor: "Quick topics label" },
+  { name: "Chip/Text-14", family: "Rubik", weight: "400 Regular", sizeMob: "13px", sizeDesk: "14px", lhMob: "auto", lhDesk: "auto", color: "#0c3058", usedFor: "Topic card text" },
+  { name: "Caption/Counter-12", family: "Rubik", weight: "400 Regular", sizeMob: "12px", sizeDesk: "12px", lhMob: "auto", lhDesk: "auto", color: "#9aadcc", usedFor: "Char counter" },
+];
+
+const s1ColorStyles = [
+  { name: "Brand/Primary-500", hex: "#0068f5", type: "solid" as const, usedFor: "Search btn, avatar, links" },
+  { name: "Brand/Hover-600", hex: "#0057cc", type: "solid" as const, usedFor: "Button hover" },
+  { name: "Brand/Pressed-700", hex: "#0045a3", type: "solid" as const, usedFor: "Button active/pressed" },
+  { name: "BG/Screen", hex: "#F1F5FB", type: "solid" as const, usedFor: "Page background" },
+  { name: "BG/Card", hex: "#FFFFFF", type: "solid" as const, usedFor: "Card fill" },
+  { name: "BG/Input", hex: "#f9fafb", type: "solid" as const, usedFor: "Search container" },
+  { name: "BG/PageHeader", hex: "#EAF0F8", type: "solid" as const, usedFor: "Page header bar" },
+  { name: "BG/TopicHover", hex: "#F0F7FF", type: "solid" as const, usedFor: "Topic card hover" },
+  { name: "Text/Primary", hex: "#0c3058", type: "solid" as const, usedFor: "Headings, main text" },
+  { name: "Text/Subtitle", hex: "#4a5e78", type: "solid" as const, usedFor: "Subtitle" },
+  { name: "Text/Label", hex: "#7a93b8", type: "solid" as const, usedFor: "Labels, hints" },
+  { name: "Text/Placeholder", hex: "#a0aec0", type: "solid" as const, usedFor: "Input placeholder" },
+  { name: "Text/Counter", hex: "#9aadcc", type: "solid" as const, usedFor: "Char counter" },
+  { name: "Border/Input", hex: "#d1d9e6", type: "solid" as const, usedFor: "Search container border" },
+  { name: "Border/Divider", hex: "#e8eaed", type: "solid" as const, usedFor: "Inner divider in search" },
+  { name: "Border/TopicDefault", hex: "#e0e0e0", type: "solid" as const, usedFor: "Topic card default border" },
+  { name: "Gradient/Header", hex: "", type: "gradient" as const, usedFor: "Gov header, avatar icon, AI icon — 141.9°: #025FDB → #025FDB 35% → #0B3668" },
+];
+
+const s1EffectStyles = [
+  { name: "Shadow/Card", css: "0px 4px 16px rgba(6,77,173,0.13)", figma: "X:0 Y:4 Blur:16 Spread:0 / rgba(6,77,173,0.13)", usedFor: "Main white card" },
+  { name: "Shadow/AIIcon", css: "0px 2px 10px rgba(12,48,88,0.28)", figma: "X:0 Y:2 Blur:10 Spread:0 / rgba(12,48,88,0.28)", usedFor: "AI icon circle" },
+];
+
+const s1ComponentVariants = [
+  {
+    comp: "Search Button",
+    variants: [
+      { name: "State=Disabled", props: "bg:#f0f3f6 | text:#8596af | cursor:not-allowed" },
+      { name: "State=Default", props: "bg:#0068f5 | text:white" },
+      { name: "State=Hover", props: "bg:#0057cc | text:white" },
+      { name: "State=Pressed", props: "bg:#0045a3 | text:white" },
+      { name: "State=Focus", props: "bg:#0068f5 | outline:2px #0068f5 offset:2px" },
+    ],
+  },
+  {
+    comp: "Topic Card",
+    variants: [
+      { name: "State=Default", props: "bg:#FFFFFF | border:1px #e0e0e0" },
+      { name: "State=Hover", props: "bg:#F0F7FF | border:1px #0068f5 | shadow-sm" },
+      { name: "State=Active", props: "bg:#ebf3ff | border:1px #0045a3" },
+      { name: "State=Focus", props: "bg:#FFFFFF | outline:2px #0068f5 offset:2px" },
+    ],
+  },
+  {
+    comp: "Avatar Icon / AI Icon",
+    variants: [
+      { name: "Size=Small (Page Header)", props: "42×42px | icon:18px SVG" },
+      { name: "Size=Large (Card)", props: "52×52px | icon:21px SVG | shadow/AIIcon" },
+    ],
+  },
+];
+
+function CopyBtn({ value, label }: { value: string; label?: string }) {
+  const [cp, setCp] = useState(false);
+  return (
+    <button onClick={() => { navigator.clipboard.writeText(value); setCp(true); setTimeout(() => setCp(false), 1400); }}
+      className="shrink-0 flex items-center gap-1 text-[#4a6080] hover:text-white transition-colors">
+      {cp ? <Check size={10} className="text-[#7ad94a]" /> : <Copy size={10} />}
+      {label && <span className="text-[9px] font-mono">{label}</span>}
+    </button>
+  );
+}
+
+function FigmaHandoffSection() {
+  return (
+    <div className="space-y-8" dir="rtl">
+
+      {/* ── Overview banner ── */}
+      <div className="rounded-[12px] overflow-hidden border border-[#7B61FF]/30"
+        style={{ background: "linear-gradient(135deg, #0f0f2e 0%, #1a1040 50%, #0c1a2e 100%)" }}>
+        <div className="px-6 py-5 flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="size-6 rounded flex items-center justify-center text-[12px] bg-[#7B61FF] text-white">◈</span>
+              <h3 className="font-['Rubik',sans-serif] text-[18px] font-bold text-white">Figma Handoff — מסך פתיחה (S1)</h3>
+            </div>
+            <p className="text-[13px] text-[#7a93b8] font-['Rubik',sans-serif] max-w-[480px] leading-relaxed">
+              מפרט מלא לבניית מסך הפתיחה בפיגמה: מבנה שכבות, Auto Layout, Text Styles, Color Styles, Effect Styles וגרסאות קומפוננטות.
+            </p>
+          </div>
+          <div className="grid grid-cols-3 gap-3 shrink-0">
+            {[
+              { label: "Mobile Frame", val: "390 × 844" },
+              { label: "Desktop Frame", val: "1440 × 900" },
+              { label: "Max content", val: "780px" },
+            ].map(item => (
+              <div key={item.label} className="bg-white/5 border border-white/10 rounded-[8px] px-4 py-3 text-center">
+                <p className="text-[9px] text-[#4a6080] font-['Rubik',sans-serif] mb-0.5">{item.label}</p>
+                <p className="text-[15px] font-bold text-white font-mono">{item.val}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── Layer hierarchy ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Layer Hierarchy — מבנה שכבות בפיגמה</p>
+          <div className="flex items-center gap-2">
+            {(["frame","component","group","text","rect","image"] as FigmaLayer["type"][]).map(t => (
+              <span key={t} className="flex items-center gap-0.5">
+                <span className="text-[9px] font-mono" style={{ color: LAYER_COLOR[t] }}>{LAYER_ICON[t]}</span>
+                <span className="text-[8px] text-[#9aadcc] font-mono">{t}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="p-3 bg-[#0c1a2e] rounded-b-[12px] font-mono overflow-x-auto" style={{ minHeight: 320 }}>
+          <FigmaLayerRow layer={screen1Layers} depth={0} />
+        </div>
+      </div>
+
+      {/* ── Auto Layout Specs ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Auto Layout — הגדרות עבור כל קומפוננטה</p>
+          <p className="text-[11px] text-[#7a93b8] font-['Rubik',sans-serif] mt-0.5">כל ה-Frame/Component שמשתמשים ב-Auto Layout</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-right min-w-[700px]">
+            <thead>
+              <tr className="bg-[#f9fafb] border-b border-[#e8edf5]">
+                {["קומפוננטה","כיוון","Gap","Padding","Align Items","Justify","Width","Height"].map(h => (
+                  <th key={h} className="px-3 py-2 text-[10px] font-semibold text-[#7a93b8] text-right font-['Rubik',sans-serif] whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#f8fafc]">
+              {s1AutoLayouts.map((r, i) => (
+                <tr key={i} className="hover:bg-[#fafbfd]">
+                  <td className="px-3 py-2.5 text-[12px] font-medium text-[#0c3058] font-['Rubik',sans-serif] whitespace-nowrap">{r.comp}</td>
+                  <td className="px-3 py-2.5"><span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${r.dir === "H" ? "bg-[#f0f7ff] text-[#0068f5]" : "bg-[#f0fff4] text-[#0B7A3E]"}`}>{r.dir === "H" ? "→ Horizontal" : "↓ Vertical"}</span></td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#4a5e78]">{r.gap}</code></td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#4a5e78]">{r.pad}</code></td>
+                  <td className="px-3 py-2.5 text-[10px] text-[#4a5e78] font-['Rubik',sans-serif]">{r.align}</td>
+                  <td className="px-3 py-2.5 text-[10px] text-[#4a5e78] font-['Rubik',sans-serif]">{r.justify}</td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#4a5e78]">{r.w}</code></td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#4a5e78]">{r.h}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* ── Text Styles ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Text Styles — סגנונות טקסט (Figma)</p>
+          <p className="text-[11px] text-[#7a93b8] font-['Rubik',sans-serif] mt-0.5">הגדר כ-Text Styles ב-Assets Panel</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-right min-w-[700px]">
+            <thead>
+              <tr className="bg-[#f9fafb] border-b border-[#e8edf5]">
+                {["Style Name","Family / Weight","Mobile","Desktop","Line-H mob/desk","Color","Used For"].map(h => (
+                  <th key={h} className="px-3 py-2 text-[10px] font-semibold text-[#7a93b8] text-right font-['Rubik',sans-serif] whitespace-nowrap">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#f8fafc]">
+              {s1TextStyles.map((t, i) => (
+                <tr key={i} className="hover:bg-[#fafbfd]">
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#7B61FF] bg-[#f5f3ff] px-1.5 py-0.5 rounded">{t.name}</code></td>
+                  <td className="px-3 py-2.5 text-[11px] text-[#4a5e78] font-['Rubik',sans-serif] whitespace-nowrap">{t.family} / {t.weight}</td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#CC6600] bg-[#fff9ec] px-1 py-0.5 rounded">{t.sizeMob}</code></td>
+                  <td className="px-3 py-2.5"><code className="text-[10px] font-mono text-[#0B5394] bg-[#f0f7ff] px-1 py-0.5 rounded">{t.sizeDesk}</code></td>
+                  <td className="px-3 py-2.5 text-[10px] text-[#7a93b8] font-mono">{t.lhMob} / {t.lhDesk}</td>
+                  <td className="px-3 py-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="size-3 rounded-sm border border-[#e0e0e0] shrink-0" style={{ backgroundColor: t.color }} />
+                      <code className="text-[10px] font-mono text-[#4a5e78]">{t.color}</code>
+                    </div>
+                  </td>
+                  <td className="px-3 py-2.5 text-[11px] text-[#4a5e78] font-['Rubik',sans-serif]">{t.usedFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* ── Color Styles ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Color Styles — סגנונות צבע (Figma)</p>
+          <p className="text-[11px] text-[#7a93b8] font-['Rubik',sans-serif] mt-0.5">הגדר כ-Color Styles ב-Assets Panel / Design Tokens</p>
+        </div>
+        <div className="p-4 grid sm:grid-cols-2 md:grid-cols-3 gap-2">
+          {s1ColorStyles.map((c, i) => (
+            <div key={i} className="flex items-center gap-2.5 bg-[#f9fafb] rounded-[8px] px-3 py-2.5 border border-[#e8edf5]">
+              <div className="shrink-0 size-8 rounded-[6px] border border-[#e0e0e0]"
+                style={{ background: c.type === "gradient" ? GRAD : c.hex }} />
+              <div className="flex-1 min-w-0">
+                <code className="text-[10px] font-mono text-[#7B61FF] block truncate">{c.name}</code>
+                {c.hex && <code className="text-[10px] font-mono text-[#4a5e78] block">{c.hex}</code>}
+                <p className="text-[9px] text-[#9aadcc] font-['Rubik',sans-serif] truncate">{c.usedFor}</p>
+              </div>
+              {c.hex && <CopyBtn value={c.hex} />}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Effect Styles ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Effect Styles — צלליות (Figma)</p>
+        </div>
+        <div className="p-4 flex flex-col gap-3">
+          {s1EffectStyles.map((e, i) => (
+            <div key={i} className="rounded-[10px] border border-[#e8edf5] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#f9fafb] border-b border-[#e8edf5]">
+                <code className="text-[12px] font-mono text-[#7B61FF]">{e.name}</code>
+                <span className="text-[11px] text-[#7a93b8] font-['Rubik',sans-serif]">{e.usedFor}</span>
+              </div>
+              <div className="px-4 py-3 grid sm:grid-cols-2 gap-3">
+                <div>
+                  <p className="text-[9px] text-[#9aadcc] font-mono mb-1">Figma Drop Shadow values</p>
+                  <code className="text-[11px] font-mono text-[#4a5e78]">{e.figma}</code>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div>
+                    <p className="text-[9px] text-[#9aadcc] font-mono mb-1">CSS / box-shadow</p>
+                    <code className="text-[11px] font-mono text-[#0B5394]">{e.css}</code>
+                  </div>
+                  <CopyBtn value={e.css} />
+                </div>
+              </div>
+              {/* Live preview */}
+              <div className="px-4 pb-4">
+                <div className="h-14 bg-white rounded-[10px] flex items-center justify-center"
+                  style={{ boxShadow: e.css }}>
+                  <span className="text-[11px] text-[#9aadcc] font-['Rubik',sans-serif]">Shadow preview</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Component Variants ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Component Variants — גרסאות קומפוננטות</p>
+          <p className="text-[11px] text-[#7a93b8] font-['Rubik',sans-serif] mt-0.5">הגדר Variants על ה-Component ב-Figma לפי המבנה הבא</p>
+        </div>
+        <div className="p-4 space-y-4">
+          {s1ComponentVariants.map(cv => (
+            <div key={cv.comp} className="rounded-[8px] border border-[#e8edf5] overflow-hidden">
+              <div className="px-4 py-2 bg-[#f5f3ff] border-b border-[#e8edf5]">
+                <p className="text-[12px] font-semibold text-[#7B61FF] font-['Rubik',sans-serif]">◈ {cv.comp}</p>
+              </div>
+              <div className="divide-y divide-[#f8fafc]">
+                {cv.variants.map((v, i) => (
+                  <div key={i} className="flex items-start gap-3 px-4 py-2.5">
+                    <code className="text-[10px] font-mono text-[#7B61FF] bg-[#f5f3ff] px-2 py-0.5 rounded shrink-0">{v.name}</code>
+                    <p className="text-[11px] text-[#4a5e78] font-mono leading-relaxed">{v.props}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Figma setup checklist ── */}
+      <div className="bg-white rounded-[12px] border border-[#e8edf5] overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#e8edf5] bg-[#f9fafb]">
+          <p className="text-[13px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">Figma Setup Checklist — שלבי הבניה</p>
+        </div>
+        <div className="p-4 grid sm:grid-cols-2 gap-3">
+          {[
+            { step: "1", title: "Font", items: ["התקן Rubik מ-Google Fonts", "הגדר weights: 300, 400, 500, 700", "הפעל RTL ב-Plugin (Hebrew Tokenizer או BiDi)"] },
+            { step: "2", title: "Color Styles", items: ["צור Color Styles לפי הטבלה למעלה", "קבץ ב-Brand/, BG/, Text/, Border/", "הגדר Gradient/Header כ-Linear gradient"] },
+            { step: "3", title: "Text Styles", items: ["צור Text Styles לפי הטבלה למעלה", "הגדר Text Direction = Right to Left", "קבץ ב-Title/, Subtitle/, Body/, Caption/"] },
+            { step: "4", title: "Effect Styles", items: ["צור Shadow/Card — Drop Shadow", "צור Shadow/AIIcon — Drop Shadow", "החל על הקומפוננטות המתאימות"] },
+            { step: "5", title: "Components", items: ["בנה Base Components: Header, Card, Button, Chip", "הגדר Auto Layout על כל Frame", "הוסף Variants: State=Default/Hover/Pressed/Disabled/Focus"] },
+            { step: "6", title: "Frame", items: ["Mobile Frame: 390×844 (iPhone 14)", "Desktop Frame: 1440×900", "הגדר Clip Content = On", "בנה Responsive עם Constraints"] },
+          ].map(b => (
+            <div key={b.step} className="rounded-[8px] border border-[#e8edf5] overflow-hidden">
+              <div className="flex items-center gap-2 px-3 py-2 bg-[#f1f5fb] border-b border-[#e8edf5]">
+                <span className="size-5 rounded-full bg-[#0B5394] text-white text-[10px] font-bold flex items-center justify-center shrink-0">{b.step}</span>
+                <p className="text-[12px] font-semibold text-[#0c3058] font-['Rubik',sans-serif]">{b.title}</p>
+              </div>
+              <ul className="px-3 py-2 space-y-1">
+                {b.items.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-1.5 size-1.5 rounded-full bg-[#0B5394]/30 shrink-0" />
+                    <p className="text-[11px] text-[#4a5e78] font-['Rubik',sans-serif] leading-snug">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  );
+}
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ─── MAIN PAGE ──────────────────────────────────────────────────────────────
@@ -2310,6 +2851,12 @@ export function DesignSystemPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* ═══ FIGMA HANDOFF ═══════════════════════════════════════════════════ */}
+        <section id="figma">
+          <SectionTitle note="מסך פתיחה (S1) — Layer hierarchy, Auto Layout, Text/Color/Effect Styles">Figma Handoff</SectionTitle>
+          <FigmaHandoffSection />
         </section>
 
         {/* ═══ DEV NOTES ═══════════════════════════════════════════════════════ */}

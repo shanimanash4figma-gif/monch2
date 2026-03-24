@@ -1,0 +1,6 @@
+node_modules/
+build/
+dist/
+.claude/
+*.local
+.DS_Store

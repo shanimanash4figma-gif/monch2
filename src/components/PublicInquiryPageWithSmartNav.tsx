@@ -1,8 +1,8 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { Link } from "react-router"
-import { ExternalLink, ChevronUp, Palette } from "lucide-react"
+import { ExternalLink, ChevronUp, Palette, ClipboardCheck } from "lucide-react"
 import { motion } from "framer-motion"
 import svgPaths from "../imports/svg-mjzwtgf3j9"
 import newSearchSvgPaths from "../imports/svg-w5s8le89s9"
@@ -92,10 +92,17 @@ function GovformsHeaderHeader() {
       <div className="flex items-center gap-3 md:gap-6">
         <Link
           to="/design-system"
-          className="hidden md:flex items-center gap-1.5 text-white/70 text-[12px] font-['Rubik',sans-serif] hover:text-white hover:underline transition-all border border-white/20 rounded-[5px] px-2.5 py-1"
+          className="hidden md:flex items-center gap-2 text-white/70 text-[12px] font-['Rubik',sans-serif] hover:text-white hover:underline transition-all border border-white/20 rounded-[4px] px-3 py-1"
         >
           <Palette size={12} />
           Design System
+        </Link>
+        <Link
+          to="/feedback"
+          className="hidden md:flex items-center gap-2 text-white/90 text-[14px] font-['Rubik',sans-serif] hover:text-white hover:underline transition-all border border-white/40 bg-white/10 rounded-[4px] px-3 py-1"
+        >
+          <ClipboardCheck size={13} />
+          ממשק פידבק
         </Link>
         <button className="text-white text-[14px] md:text-[16px] font-['Rubik',sans-serif] hover:underline transition-all focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
           לאזור האישי
@@ -332,7 +339,7 @@ function SmartNavigationCard() {
 
   const quickTopics = [
     { id: "rent-support", label: "״בירור על סיוע בשכר דירה לעולים חדשים״" },
-    { id: "target-price", label: "״רו��ה לבדוק זכאות למחיר מטרה״" },
+    { id: "target-price", label: "״רוצה לבדוק זכאות למחיר מטרה״" },
     { id: "contractor-license", label: "״רוצה לברר לגבי קבלת רישיון קבלן״" },
     { id: "public-housing", label: "״רוצה לקבל דירה בדיור ציבורי״" },
   ]
@@ -373,7 +380,7 @@ function SmartNavigationCard() {
   const handleBackToSearch = () => {
     setCurrentStep('initial')
     setDetectedTopic(null)
-    setShowAdditionalTopics(false)
+    setShowAdditionalTopics(true)
     setSearchQuery("")
   }
 
@@ -474,20 +481,15 @@ function SmartNavigationCard() {
 
   return (
     <>
-      <div className="w-full bg-[#F1F5FB] py-4 md:py-7">
+      <div className="w-full bg-[#F1F5FB] py-4 md:py-6">
         {/* Page Header — same max-width as card */}
         <div className="w-full max-w-[780px] mx-auto px-4 md:px-8 mb-4 md:mb-6">
           <div className="content-stretch flex gap-[16px] min-h-[84px] items-start w-full">
             <div className="flex-[1_0_0] min-h-[84px]">
               <div className="content-stretch flex flex-col gap-[4px] items-start h-full">
                 <div className="w-full">
-                  <p className="font-['Rubik',sans-serif] text-[18px] md:text-[22px] leading-[28px] md:leading-[32px] text-[#0c3058] text-right" dir="auto">
+                  <p className="font-['Rubik',sans-serif] text-[18px] md:text-[20px] leading-[28px] md:leading-[30px] text-[#0c3058] text-right" dir="auto">
                     פניות ושירות הציבור
-                  </p>
-                </div>
-                <div className="w-full">
-                  <p className="font-['Rubik',sans-serif] text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[#0c3058] text-right" dir="auto">
-                    משרד הבינוי והשיכון - פניות הציבור
                   </p>
                 </div>
               </div>
@@ -503,7 +505,7 @@ function SmartNavigationCard() {
         {/* Main Card */}
         <div className="w-full flex justify-center px-4 md:px-8">
           <div 
-            className="bg-white rounded-[12px] md:rounded-[16px] shadow-[0px_4px_16px_0px_rgba(6,77,173,0.13)] flex flex-col px-5 md:px-10 py-5 md:py-8 w-full max-w-[780px] min-w-[320px]"
+            className="bg-white rounded-[16px] shadow-[0px_4px_16px_0px_rgba(6,77,173,0.13)] flex flex-col px-5 md:px-8 py-5 md:py-8 w-full max-w-[780px] min-w-[320px]"
             style={{ minHeight: '380px' }}
           >
             {currentStep === 'initial' && (
@@ -568,7 +570,7 @@ const primaryDisabled = '#f0f3f6'
 
 function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTopicClick, searchInputRef }: any) {
   return (
-    <div className="content-stretch flex flex-col gap-[22px] items-start w-full">
+    <div className="content-stretch flex flex-col gap-[24px] items-start w-full">
       {/* Icon + Heading Section */}
       <div className="content-stretch flex flex-col items-start w-full">
         <div className="content-stretch flex flex-col gap-[16px] items-start w-full">
@@ -593,8 +595,8 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
                 עוזר פניות הציבור | מכוון אותך למקום הנכון
               </p>
             </div>
-            <p className="font-['Rubik',sans-serif] font-light text-[14px] md:text-[16px] leading-[22px] md:leading-[25px] text-center text-[#4a5e78]" dir="auto">
-              כדי להביאכם מהר ודירקט ללא המתנה, המשתמש מערכת AI מתקדמת את מיקור שירותנו לצידו הרלוונטי
+            <p className="font-['Rubik',sans-serif] font-normal text-[14px] md:text-[16px] leading-[22px] md:leading-[25px] text-center text-[#4a5e78]" dir="auto">
+              כדי להבטיח מענה מהיר ומדויק ללא המתנה, הטמענו מערכת AI המנתבת את פנייתך ישירות לגורם הרלוונטי
             </p>
           </div>
         </div>
@@ -602,14 +604,14 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
 
       {/* Form — original bg/border/radius; only button color changed */}
       <form onSubmit={onSearch} className="w-full max-w-[817px] mx-auto">
-        <div className="bg-[#f9fafb] rounded-[10px] border border-[#8596af] p-3 md:p-4 relative focus-within:border-[#0068f5] transition-colors">
+        <div className="bg-[#f9fafb] rounded-[8px] border border-[#8596af] p-3 md:p-4 relative focus-within:border-[#0068f5] transition-colors">
           <textarea
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value.slice(0, 200))}
-            placeholder="חפשו את הנושא והשאלה שלכם לצורך הכוונה לטפסים הרלוונטיים..."
+            placeholder="תארו את נושא הפנייה שלכם לצורך הכוונה לטופס המתאים..."
             dir="rtl"
             maxLength={200}
-            className="w-full h-[48px] resize-none bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[15px] md:text-[16px] text-[#0c3058] placeholder:text-[#a0aec0] leading-[24px]"
+            className="w-full h-[48px] resize-none bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[16px] md:text-[16px] text-[#0c3058] placeholder:text-[#a0aec0] leading-[24px]"
           />
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#e8eaed]">
             <p className="font-['Rubik',sans-serif] text-[12px] text-[#9aadcc]">
@@ -619,7 +621,7 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
             <button
               type="submit"
               disabled={!searchQuery.trim()}
-              className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[7px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+              className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
               style={{ backgroundColor: searchQuery.trim() ? primaryBg : primaryDisabled }}
               onMouseEnter={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
               onMouseLeave={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryBg)}
@@ -648,19 +650,19 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
       <div className="content-stretch flex flex-col items-start w-full">
         <div className="content-stretch flex flex-col gap-[12px] items-start w-full">
           <div className="w-full">
-            <p className="font-['Rubik',sans-serif] font-medium text-[13px] leading-[20px] text-[#7a93b8] text-right" dir="auto">
+            <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[20px] text-[#7a93b8] text-right" dir="auto">
               דוגמאות לפניות נפוצות:
             </p>
           </div>
-          <div className="gap-[10px] grid grid-cols-1 sm:grid-cols-2 w-full">
+          <div className="gap-[12px] grid grid-cols-1 sm:grid-cols-2 w-full">
             {quickTopics.map((topic: any) => (
               <button
                 key={topic.id}
                 onClick={() => onTopicClick(topic.label)}
-                className="bg-white relative rounded-[8px] shrink-0 border border-[#e0e0e0] hover:bg-[#f0f7ff] hover:border-[#0068f5] hover:shadow-sm transition-all px-3 py-3 md:px-4 md:py-3.5 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+                className="bg-white relative rounded-[8px] shrink-0 border border-[#e0e0e0] hover:bg-[#f0f7ff] hover:border-[#0068f5] hover:shadow-sm transition-all px-3 py-3 md:px-4 md:py-4 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
               >
                 <div className="flex items-center justify-between gap-2" dir="rtl">
-                  <p className="font-['Rubik',sans-serif] text-[13px] md:text-[14px] leading-[20px] text-[#0c3058] text-right flex-1">
+                  <p className="font-['Rubik',sans-serif] text-[14px] md:text-[14px] leading-[20px] text-[#0c3058] text-right flex-1">
                     {topic.label}
                   </p>
                   <div className="shrink-0 size-[13px] flex items-center justify-center opacity-50">
@@ -703,7 +705,61 @@ function SearchingStep() {
   )
 }
 
-function ClarificationStep({ onBack, onSubmit }: any) {
+export function OpenClarificationStep({ rawAnswer, onSubmit }: any) {
+  const [userInput, setUserInput] = useState("")
+
+  // Strip leading "? " to get the question text; keep bullet examples
+  const questionText = rawAnswer?.replace(/^\?\s*/, "").trim() ?? ""
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (userInput.trim()) onSubmit?.(userInput)
+  }
+
+  return (
+    <div className="content-stretch flex flex-col gap-[20px] items-start w-full" dir="rtl">
+      <div
+        className="bg-[#f0f7ff] rounded-[8px] w-full px-5 py-4"
+        style={{ border: '1px solid #90caf9', borderRight: '4px solid #0068f5' }}
+      >
+        <p className="font-['Rubik',sans-serif] text-[16px] leading-[26px] text-[#0c3058] text-right whitespace-pre-line">
+          {questionText}
+        </p>
+      </div>
+
+      <div className="content-stretch flex flex-col gap-[12px] items-start w-full">
+        <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[22px] text-[#4a4a4a] text-right">
+          נסחו את הפנייה:
+        </p>
+        <form onSubmit={handleSubmit} className="w-full">
+          <div className="bg-[#f9fafb] rounded-[8px] border border-[#8596af] p-3 md:p-4 relative focus-within:border-[#0068f5] transition-colors">
+            <textarea
+              value={userInput}
+              onChange={(e) => setUserInput(e.target.value.slice(0, 200))}
+              placeholder='לדוגמה: "רוצה לבדוק זכאות לתכנית X"'
+              dir="rtl"
+              maxLength={200}
+              className="w-full h-[44px] resize-none bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[16px] text-[#0c3058] placeholder:text-[#a0aec0] leading-[24px]"
+            />
+            <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#e8eaed]">
+              <p className="font-['Rubik',sans-serif] text-[12px] text-[#9aadcc]">{userInput.length}/200</p>
+              <button
+                type="submit"
+                disabled={!userInput.trim()}
+                className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[8px]"
+                style={{ backgroundColor: userInput.trim() ? primaryBg : primaryDisabled }}
+              >
+                <span className="font-['Rubik',sans-serif] font-medium text-[14px] text-white">חיפוש</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+export function ClarificationStep({ onBack, onSubmit }: any) {
   const [clarificationQuery, setClarificationQuery] = useState("")
 
   const handleClarificationSubmit = (e: React.FormEvent) => {
@@ -718,12 +774,12 @@ function ClarificationStep({ onBack, onSubmit }: any) {
           IGDS requires a 4px right-side accent stripe (RTL leading edge).
           We add borderRight:4px while keeping the rest of the original look. */}
       <div
-        className="bg-[#fff9ec] rounded-[8px] w-full px-4 py-3.5"
+        className="bg-[#fff9ec] rounded-[8px] w-full px-4 py-4"
         style={{ border: '1px solid #e8a000', borderRight: '4px solid #CC6600' }}
       >
         <div className="flex gap-3 items-start justify-end">
-          <div className="flex-1 flex flex-col gap-1.5 items-end">
-            <p className="font-['Rubik',sans-serif] font-medium text-[15px] leading-[1.5] text-[#0c3058] text-right w-full">
+          <div className="flex-1 flex flex-col gap-2 items-end">
+            <p className="font-['Rubik',sans-serif] font-medium text-[16px] leading-[1.5] text-[#0c3058] text-right w-full">
               לא הצלחנו לזהות את הנושא בוודאות
             </p>
             <p className="font-['Rubik',sans-serif] font-normal text-[14px] leading-[1.6] text-[#4a4a4a] text-right w-full">
@@ -739,19 +795,19 @@ function ClarificationStep({ onBack, onSubmit }: any) {
       </div>
 
       {/* Rephrase Form — original styling; button color updated to IGDS */}
-      <div className="content-stretch flex flex-col gap-[10px] items-start w-full">
+      <div className="content-stretch flex flex-col gap-[12px] items-start w-full">
         <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[22px] text-[#4a4a4a] text-right">
           נסחו מחדש את הפנייה:
         </p>
         <form onSubmit={handleClarificationSubmit} className="w-full">
-          <div className="bg-[#f9fafb] rounded-[10px] border border-[#8596af] p-3 md:p-4 relative focus-within:border-[#0068f5] transition-colors">
+          <div className="bg-[#f9fafb] rounded-[8px] border border-[#8596af] p-3 md:p-4 relative focus-within:border-[#0068f5] transition-colors">
             <textarea
               value={clarificationQuery}
               onChange={(e) => setClarificationQuery(e.target.value.slice(0, 200))}
               placeholder="לדוגמה: רוצה לברר על זכאות למחיר מטרה"
               dir="rtl"
               maxLength={200}
-              className="w-full h-[44px] resize-none bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[15px] text-[#0c3058] placeholder:text-[#a0aec0] leading-[24px]"
+              className="w-full h-[44px] resize-none bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[16px] text-[#0c3058] placeholder:text-[#a0aec0] leading-[24px]"
             />
             <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#e8eaed]">
               <p className="font-['Rubik',sans-serif] text-[12px] text-[#9aadcc]">
@@ -760,7 +816,7 @@ function ClarificationStep({ onBack, onSubmit }: any) {
               <button
                 type="submit"
                 disabled={!clarificationQuery.trim()}
-                className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[7px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+                className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
                 style={{ backgroundColor: clarificationQuery.trim() ? primaryBg : primaryDisabled }}
                 onMouseEnter={(e) => clarificationQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
                 onMouseLeave={(e) => clarificationQuery.trim() && (e.currentTarget.style.backgroundColor = primaryBg)}
@@ -780,7 +836,7 @@ function ClarificationStep({ onBack, onSubmit }: any) {
   )
 }
 
-function PartialClarificationStep({ topic, onSubmit }: any) {
+export function PartialClarificationStep({ topic, onSubmit }: any) {
   const [userInput, setUserInput] = useState("")
 
   const handleOptionClick = (optionId: string) => {
@@ -798,27 +854,27 @@ function PartialClarificationStep({ topic, onSubmit }: any) {
           Original had border:#90caf9 all around.
           We add borderRight:4px solid #0B5394 for RTL accent while keeping the original look. */}
       <div
-        className="bg-[#f0f7ff] rounded-[10px] w-full px-5 py-4"
+        className="bg-[#f0f7ff] rounded-[8px] w-full px-5 py-4"
         style={{ border: '1px solid #90caf9', borderRight: '4px solid #0068f5' }}
       >
-        <p className="font-['Rubik',sans-serif] text-[15px] leading-[26px] text-[#0c3058] text-right">
+        <p className="font-['Rubik',sans-serif] text-[16px] leading-[26px] text-[#0c3058] text-right">
           {topic.question}
         </p>
       </div>
 
       {/* Options — original styling; hover border updated to IGDS primary */}
-      <div className="content-stretch flex flex-col gap-[10px] items-start w-full">
+      <div className="content-stretch flex flex-col gap-[12px] items-start w-full">
         <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[22px] text-[#4a4a4a] text-right">
           בחר אחת מהאופציות:
         </p>
-        <div className="flex flex-col gap-2.5 w-full">
+        <div className="flex flex-col gap-3 w-full">
           {topic.options.map((option: any) => (
             <button
               key={option.id}
               onClick={() => handleOptionClick(option.id)}
-              className="bg-white rounded-[8px] border border-[#dde4ef] hover:bg-[#f0f7ff] hover:border-[#0068f5] hover:shadow-sm active:bg-[#ebf3ff] transition-all px-4 py-3.5 text-right w-full flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+              className="bg-white rounded-[8px] border border-[#dde4ef] hover:bg-[#f0f7ff] hover:border-[#0068f5] hover:shadow-sm active:bg-[#ebf3ff] transition-all px-4 py-4 text-right w-full flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
             >
-              <p className="font-['Rubik',sans-serif] text-[15px] leading-[22px] text-[#0c3058] flex-1 text-right">
+              <p className="font-['Rubik',sans-serif] text-[16px] leading-[22px] text-[#0c3058] flex-1 text-right">
                 {option.number}. {option.label}
               </p>
               <svg className="size-4 shrink-0 opacity-35" fill="none" viewBox="0 0 16 16">
@@ -844,12 +900,12 @@ function PartialClarificationStep({ topic, onSubmit }: any) {
                 placeholder="אחר - תאר את הנושא..."
                 dir="rtl"
                 maxLength={200}
-                className="flex-1 bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[15px] text-[#0c3058] placeholder:text-[#a0aec0] min-w-0"
+                className="flex-1 bg-transparent border-none outline-none font-['Rubik',sans-serif] text-[16px] text-[#0c3058] placeholder:text-[#a0aec0] min-w-0"
               />
               <button
                 type="submit"
                 disabled={!userInput.trim()}
-                className="shrink-0 flex items-center justify-center size-[34px] rounded-[6px] transition-colors disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+                className="shrink-0 flex items-center justify-center size-[34px] rounded-[8px] transition-colors disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
                 style={{ backgroundColor: primaryBg }}
                 onMouseEnter={(e) => userInput.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
                 onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = primaryBg)}
@@ -867,8 +923,36 @@ function PartialClarificationStep({ topic, onSubmit }: any) {
   )
 }
 
-function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTopics, onBack, onAdditionalTopicClick }: any) {
-  const additionalTopics = [
+// Shared CTA button — renders as <a> when href is provided, <button> otherwise
+// displayLabel = short text shown in button; label = full text shown in native tooltip on hover
+export function CtaButton({ href, label, displayLabel }: { href?: string; label: string; displayLabel?: string }) {
+  const sharedProps = {
+    className: "transition-colors rounded-[8px] h-[50px] w-full flex items-center justify-center gap-2.5 px-5 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2" as const,
+    style: { backgroundColor: primaryBg },
+    title: label,
+    onMouseEnter: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = primaryHover),
+    onMouseLeave: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = primaryBg),
+    onMouseDown: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = primaryActive),
+    onMouseUp: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.backgroundColor = primaryHover),
+  }
+  const inner = (
+    <>
+      <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[20px] text-white truncate">
+        {displayLabel ?? label}
+      </p>
+      <div className="h-[18px] w-[18px] shrink-0">
+        <svg className="block size-full" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 2C7.63133 2 7.33333 2.29867 7.33333 2.66667C7.33333 3.03467 7.63133 3.33333 8 3.33333H12C12.368 3.33333 12.6667 3.63267 12.6667 4V12C12.6667 12.3673 12.368 12.6667 12 12.6667H4C3.632 12.6667 3.33333 12.3673 3.33333 12V8C3.33333 7.632 3.03533 7.33333 2.66667 7.33333C2.298 7.33333 2 7.632 2 8V12C2 13.1027 2.89733 14 4 14H12C13.1027 14 14 13.1027 14 12V4C14 2.89733 13.1027 2 12 2H8ZM5.32993 2L2.66527 2.01333C2.2986 2.01533 2.00193 2.31267 2.00193 2.67933L1.99993 5.33267C1.99993 5.70133 2.29793 6 2.66593 6C3.0346 6 3.33327 5.702 3.33327 5.334L3.33393 4.27667L7.5286 8.47133C7.6586 8.60133 7.82927 8.66667 7.99993 8.66667C8.1706 8.66667 8.34127 8.60133 8.47127 8.47133C8.73193 8.21067 8.73193 7.78933 8.47127 7.52867L4.28127 3.33867L5.3366 3.33333C5.70527 3.33133 6.00193 3.03133 5.99993 2.66333C5.99793 2.296 5.69993 2 5.33327 2H5.32993Z" fill="white"/>
+        </svg>
+      </div>
+    </>
+  )
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" {...sharedProps}>{inner}</a>
+  return <button {...sharedProps}>{inner}</button>
+}
+
+export function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTopics, onBack, onAdditionalTopicClick, additionalTopics: additionalTopicsProp }: any) {
+  const additionalTopics = additionalTopicsProp ?? [
     { id: "discount-apartment", title: "דירה בהנחה", subtitle: "הגרלות דירות" },
     { id: "target-price-status", title: "מחיר מטרה", subtitle: "בדיקת סטטוס הגשה" }
   ]
@@ -878,12 +962,12 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
   return (
     <div className="content-stretch flex flex-col gap-[20px] items-start w-full" dir="rtl">
       {/* Main Results Card — original styling */}
-      <div className="bg-white rounded-[10px] border border-[#c3cfe7] w-full p-5 md:p-7">
+      <div className="bg-white rounded-[8px] border border-[#c3cfe7] w-full p-5 md:p-8">
         <div className="border-b border-[#e8edf5] pb-3 mb-4">
-          <p className="font-['Rubik',sans-serif] font-normal text-[13px] leading-[20px] text-[#7a93b8] mb-1.5">
+          <p className="font-['Rubik',sans-serif] font-normal text-[14px] leading-[20px] text-[#7a93b8] mb-2">
             נראה שפנייתך בנושא:
           </p>
-          <h2 className="font-['Rubik',sans-serif] font-semibold text-[17px] md:text-[19px] leading-[26px] text-[#0c3058] text-right">
+          <h2 className="font-['Rubik',sans-serif] font-bold text-[18px] md:text-[20px] leading-[26px] text-[#0c3058] text-right">
             {detectedTopic.fullTitle}
           </h2>
         </div>
@@ -895,14 +979,14 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
         </div>
 
         {/* Links — original styling; text color & underline updated for IGDS/WCAG */}
-        <div className="flex flex-col gap-2.5 mb-5">
+        <div className="flex flex-col gap-3 mb-5">
           {detectedTopic.links.map((link: any, index: number) => (
             <a
               key={index}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-[8px] border border-[#c3cfe7] min-h-[48px] flex items-center px-4 py-2.5 hover:border-[#0068f5] hover:bg-[#f1f5fb] transition-all group gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+              className="rounded-[8px] border border-[#c3cfe7] min-h-[48px] flex items-center px-4 py-3 hover:border-[#0068f5] hover:bg-[#f1f5fb] transition-all group gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
               dir="rtl"
             >
               <div className="size-[18px] flex items-center justify-center shrink-0">
@@ -915,13 +999,12 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
                 </svg>
               </div>
               {/* IGDS link: underline added for WCAG compliance */}
-              <p className="font-['Rubik',sans-serif] font-medium text-[14px] md:text-[15px] leading-[22px] text-[#0068f5] underline flex-1 text-right">
+              <p className="font-['Rubik',sans-serif] font-medium text-[14px] md:text-[16px] leading-[22px] text-[#0068f5] underline flex-1 text-right">
                 {link.title}
               </p>
               <div className="size-[14px] flex items-center justify-center shrink-0 opacity-50">
-                <svg className="block size-full" fill="none" viewBox="0 0 16 16">
-                  <path d={newDesignSvgPaths.p2631d280} stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
-                  <path d={newDesignSvgPaths.p17499200} stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
+                <svg className="block size-full" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 2C7.63133 2 7.33333 2.29867 7.33333 2.66667C7.33333 3.03467 7.63133 3.33333 8 3.33333H12C12.368 3.33333 12.6667 3.63267 12.6667 4V12C12.6667 12.3673 12.368 12.6667 12 12.6667H4C3.632 12.6667 3.33333 12.3673 3.33333 12V8C3.33333 7.632 3.03533 7.33333 2.66667 7.33333C2.298 7.33333 2 7.632 2 8V12C2 13.1027 2.89733 14 4 14H12C13.1027 14 14 13.1027 14 12V4C14 2.89733 13.1027 2 12 2H8ZM5.32993 2L2.66527 2.01333C2.2986 2.01533 2.00193 2.31267 2.00193 2.67933L1.99993 5.33267C1.99993 5.70133 2.29793 6 2.66593 6C3.0346 6 3.33327 5.702 3.33327 5.334L3.33393 4.27667L7.5286 8.47133C7.6586 8.60133 7.82927 8.66667 7.99993 8.66667C8.1706 8.66667 8.34127 8.60133 8.47127 8.47133C8.73193 8.21067 8.73193 7.78933 8.47127 7.52867L4.28127 3.33867L5.3366 3.33333C5.70527 3.33133 6.00193 3.03133 5.99993 2.66333C5.99793 2.296 5.69993 2 5.33327 2H5.32993Z" fill="#0068F5"/>
                 </svg>
               </div>
             </a>
@@ -929,50 +1012,19 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
         </div>
 
         {/* CTA button — IGDS background.brand-default #0068f5 */}
-        <button
-          className="transition-colors rounded-[8px] h-[50px] w-full flex items-center justify-center gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
-          style={{ backgroundColor: primaryBg }}
-          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = primaryHover)}
-          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = primaryBg)}
-          onMouseDown={(e) => (e.currentTarget.style.backgroundColor = primaryActive)}
-          onMouseUp={(e) => (e.currentTarget.style.backgroundColor = primaryHover)}
-        >
-          <p className="font-['Rubik',sans-serif] font-medium text-[13px] md:text-[14px] leading-[20px] text-white text-center">
-            <span>רוצה להגיש פנייה בנושא </span>
-            <span className="font-bold">|</span>
-            <span> {detectedTopic.fullTitle}</span>
-          </p>
-          <div className="h-[18px] w-[18px] relative">
-            <div className="absolute inset-[5%_5%_65%_65%]">
-              <div className="absolute inset-[-16.67%]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 7.19444 7.19444">
-                  <path d={newDesignSvgPaths.p1e079700} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.79861" />
-                </svg>
-              </div>
-            </div>
-            <div className="absolute inset-[5%_5%_40%_40%]">
-              <div className="absolute inset-[-9.09%]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 11.691 11.691">
-                  <path d={newDesignSvgPaths.p221e4900} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.79861" />
-                </svg>
-              </div>
-            </div>
-            <div className="absolute inset-[20%_20%_5%_5%]">
-              <div className="absolute inset-[-6.67%]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 15.2882 15.2882">
-                  <path d={newDesignSvgPaths.p34cd1e00} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.79861" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </button>
+        {(() => {
+          const mainTopicName = (detectedTopic.fullTitle ?? "").split(" | ")[0].trim()
+          const fullLabel = `להגשת פניה בנושא ${detectedTopic.fullTitle}`
+          const shortLabel = `להגשת פניה בנושא ${mainTopicName}...`
+          return <CtaButton href={detectedTopic.contactFormUrl} label={fullLabel} displayLabel={shortLabel} />
+        })()}
       </div>
 
       {/* Additional Topics — original styling; hover border updated */}
-      <div className="bg-white rounded-[10px] border border-[#c3cfe7] w-full p-5">
+      <div className="bg-white rounded-[8px] border border-[#c3cfe7] w-full p-5">
         <button
           onClick={() => setShowAdditionalTopics(!showAdditionalTopics)}
-          className="border-b border-[#e8edf5] w-full flex items-center pb-3.5 mb-3.5 hover:bg-[#f9fafb] rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+          className="border-b border-[#e8edf5] w-full flex items-center pb-4 mb-4 hover:bg-[#f9fafb] rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
         >
           <div className="flex items-center justify-between w-full" dir="rtl">
             <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[20px] text-[#0c3058]">
@@ -985,16 +1037,16 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
         </button>
 
         {showAdditionalTopics && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {additionalTopics.map((topic) => (
               <button
                 key={topic.id}
                 onClick={() => onAdditionalTopicClick(topic.id)}
-                className="border border-[#dde4ef] rounded-[8px] px-4 py-3.5 text-right hover:border-[#0068f5] hover:bg-[#f1f5fb] transition-all flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+                className="border border-[#dde4ef] rounded-[8px] px-4 py-4 text-right hover:border-[#0068f5] hover:bg-[#f1f5fb] transition-all flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
                 dir="rtl"
               >
                 <div className="flex-1 text-right">
-                  <p className="font-['Rubik',sans-serif] font-semibold text-[14px] leading-[20px] text-[#0c3058] mb-0.5">
+                  <p className="font-['Rubik',sans-serif] font-bold text-[14px] leading-[20px] text-[#0c3058] mb-0.5">
                     {topic.title}
                   </p>
                   <p className="font-['Rubik',sans-serif] text-[12px] leading-[16px] text-[#7a93b8]">
@@ -1013,45 +1065,34 @@ function ResultsStep({ detectedTopic, showAdditionalTopics, setShowAdditionalTop
 
       {/* Bottom link — IGDS: underline */}
       <div className="w-full text-center">
-        <p className="font-['Rubik',sans-serif] text-[13px] leading-[20px] text-[#7a93b8] mb-2">
-          לא מצאתי תשובה המתאימה?
-        </p>
-        <button className="inline-flex items-center gap-2 hover:opacity-80 transition-all focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2">
+<a href="https://www.gov.il/he/pages/contact_moch" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:opacity-80 transition-all focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2">
           <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[22px] text-[#0068f5] underline">
             בחירה בנושא מתאים אחר
           </p>
-          <div className="content-stretch flex flex-col items-start relative shrink-0 size-[15.99px]">
-            <div className="h-[15.99px] overflow-clip relative shrink-0 w-full">
-              <div className="absolute inset-[5%_5%_65%_65%]">
-                <div className="absolute inset-[-16.67%]">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 6.39589 6.39586">
-                    <path d={manualSelectionSvgPaths.pd9a60c0} stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.59896" />
-                  </svg>
-                </div>
-              </div>
-              <div className="absolute inset-[5%_5%_40%_40%]">
-                <div className="absolute inset-[-9.09%]">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 10.3933 10.3933">
-                    <path d={manualSelectionSvgPaths.p3c0f2400} stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.59896" />
-                  </svg>
-                </div>
-              </div>
-              <div className="absolute inset-[20%_20%_5%_5%]">
-                <div className="absolute inset-[-6.67%]">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 13.5912 13.5912">
-                    <path d={manualSelectionSvgPaths.p7277800} stroke="#0068f5" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.59896" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+          <div className="shrink-0 size-[16px]">
+            <svg className="block size-full" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 2C7.63133 2 7.33333 2.29867 7.33333 2.66667C7.33333 3.03467 7.63133 3.33333 8 3.33333H12C12.368 3.33333 12.6667 3.63267 12.6667 4V12C12.6667 12.3673 12.368 12.6667 12 12.6667H4C3.632 12.6667 3.33333 12.3673 3.33333 12V8C3.33333 7.632 3.03533 7.33333 2.66667 7.33333C2.298 7.33333 2 7.632 2 8V12C2 13.1027 2.89733 14 4 14H12C13.1027 14 14 13.1027 14 12V4C14 2.89733 13.1027 2 12 2H8ZM5.32993 2L2.66527 2.01333C2.2986 2.01533 2.00193 2.31267 2.00193 2.67933L1.99993 5.33267C1.99993 5.70133 2.29793 6 2.66593 6C3.0346 6 3.33327 5.702 3.33327 5.334L3.33393 4.27667L7.5286 8.47133C7.6586 8.60133 7.82927 8.66667 7.99993 8.66667C8.1706 8.66667 8.34127 8.60133 8.47127 8.47133C8.73193 8.21067 8.73193 7.78933 8.47127 7.52867L4.28127 3.33867L5.3366 3.33333C5.70527 3.33133 6.00193 3.03133 5.99993 2.66333C5.99793 2.296 5.69993 2 5.33327 2H5.32993Z" fill="#0068F5"/>
+            </svg>
           </div>
-        </button>
+        </a>
       </div>
     </div>
   )
 }
 
-function UserQueryDisplay({ searchQuery, onNewSearch }: any) {
+export function UserQueryDisplay({ searchQuery, onNewSearch }: any) {
+  const [expanded, setExpanded] = useState(false)
+  // Detect if text needs clamping: use a ref to check overflow
+  const textRef = useRef<HTMLParagraphElement>(null)
+  const [isClamped, setIsClamped] = useState(false)
+
+  useEffect(() => {
+    const el = textRef.current
+    if (!el) return
+    // scrollHeight > clientHeight means text is overflowing the 3-line clamp
+    setIsClamped(el.scrollHeight > el.clientHeight + 2)
+  }, [searchQuery])
+
   return (
     <div className="w-full">
       {/* New Search Button — IGDS primary color; original shape/radius kept */}
@@ -1059,12 +1100,12 @@ function UserQueryDisplay({ searchQuery, onNewSearch }: any) {
         <button
           type="button"
           onClick={onNewSearch}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[7px] bg-white border border-[#dde4ef] hover:bg-[#f0f7ff] hover:border-[#0068f5] transition-all focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] bg-white border border-[#dde4ef] hover:bg-[#f0f7ff] hover:border-[#0068f5] transition-all focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
         >
           <svg className="size-[15px]" fill="none" viewBox="0 0 15.9984 15.9777">
             <path d={pencilSvgPaths.pd42db80} fill="#0068f5" />
           </svg>
-          <p className="font-['Rubik',sans-serif] font-medium text-[13px] leading-[20px] text-[#0068f5]" dir="auto">
+          <p className="font-['Rubik',sans-serif] font-medium text-[14px] leading-[20px] text-[#0068f5]" dir="auto">
             חיפוש חדש
           </p>
         </button>
@@ -1079,13 +1120,40 @@ function UserQueryDisplay({ searchQuery, onNewSearch }: any) {
           </svg>
         </div>
         <div className="bg-[#f4f7fb] flex-1 rounded-[8px] border border-[#c3cfe7]">
-          <div className="flex flex-col items-end px-4 py-3.5">
+          <div className="flex flex-col items-end px-4 py-4">
             <p className="font-['Rubik',sans-serif] text-[12px] leading-[18px] text-[#7a93b8] text-right mb-1 w-full">
               הפנייה שלך:
             </p>
-            <p className="font-['Rubik',sans-serif] font-medium text-[15px] leading-[23px] text-[#0c3058] text-right w-full">
+            <p
+              ref={textRef}
+              className="font-['Rubik',sans-serif] text-[15px] leading-[24px] text-[#0c3058] text-right w-full whitespace-pre-wrap"
+              style={!expanded ? { overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3 } : undefined}
+            >
               {searchQuery}
             </p>
+            {(isClamped || expanded) && (
+              <button
+                type="button"
+                onClick={() => setExpanded(v => !v)}
+                className="mt-2 self-end font-['Rubik',sans-serif] text-[13px] font-medium text-[#0068f5] hover:text-[#0057cc] transition-colors flex items-center gap-1"
+              >
+                {expanded ? (
+                  <>
+                    הצג פחות
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 8L6 4L10 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </>
+                ) : (
+                  <>
+                    הצג עוד
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -1137,7 +1205,7 @@ function SearchBarSection({ searchQuery, setSearchQuery, onSearch, onClear }: an
       </div>
 
       <form onSubmit={onSearch} className="w-full">
-        <div className="bg-[#f9fafb] rounded-[12px] border border-[#e0e0e0] p-4 relative">
+        <div className="bg-[#f9fafb] rounded-[16px] border border-[#e0e0e0] p-4 relative">
           <textarea
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value.slice(0, 200))}
