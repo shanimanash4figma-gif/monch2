@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { Link } from "react-router"
-import { ExternalLink, ChevronUp, Palette, ClipboardCheck } from "lucide-react"
+import { ExternalLink, ChevronUp, Palette, ClipboardCheck, BarChart2 } from "lucide-react"
 import { motion } from "framer-motion"
 import svgPaths from "../imports/svg-mjzwtgf3j9"
 import newSearchSvgPaths from "../imports/svg-w5s8le89s9"
@@ -103,6 +103,13 @@ function GovformsHeaderHeader() {
         >
           <ClipboardCheck size={13} />
           ממשק פידבק
+        </Link>
+        <Link
+          to="/error-analysis"
+          className="hidden md:flex items-center gap-2 text-white/90 text-[14px] font-['Rubik',sans-serif] hover:text-white hover:underline transition-all border border-white/40 bg-white/10 rounded-[4px] px-3 py-1"
+        >
+          <BarChart2 size={13} />
+          Error Analysis
         </Link>
         <button className="text-white text-[14px] md:text-[16px] font-['Rubik',sans-serif] hover:underline transition-all focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
           לאזור האישי
@@ -481,11 +488,11 @@ function SmartNavigationCard() {
 
   return (
     <>
-      <div className="w-full bg-[#F1F5FB] py-4 md:py-6">
+      <div className="w-full bg-[#F1F5FB] py-3 md:py-6">
         {/* Page Header — same max-width as card */}
-        <div className="w-full max-w-[780px] mx-auto px-4 md:px-8 mb-4 md:mb-6">
-          <div className="content-stretch flex gap-[16px] min-h-[84px] items-start w-full">
-            <div className="flex-[1_0_0] min-h-[84px]">
+        <div className="w-full max-w-[780px] mx-auto px-4 md:px-8 mb-3 md:mb-6">
+          <div className="content-stretch flex gap-[16px] items-start w-full">
+            <div className="flex-[1_0_0]">
               <div className="content-stretch flex flex-col gap-[4px] items-start h-full">
                 <div className="w-full">
                   <p className="font-['Rubik',sans-serif] text-[18px] md:text-[20px] leading-[28px] md:leading-[30px] text-[#0c3058] text-right" dir="auto">
@@ -505,8 +512,7 @@ function SmartNavigationCard() {
         {/* Main Card */}
         <div className="w-full flex justify-center px-4 md:px-8">
           <div 
-            className="bg-white rounded-[16px] shadow-[0px_4px_16px_0px_rgba(6,77,173,0.13)] flex flex-col px-5 md:px-8 py-5 md:py-8 w-full max-w-[780px] min-w-[320px]"
-            style={{ minHeight: '380px' }}
+            className="bg-white rounded-[16px] shadow-[0px_4px_16px_0px_rgba(6,77,173,0.13)] flex flex-col px-5 md:px-8 py-5 md:py-8 w-full max-w-[780px] min-w-[320px] md:min-h-[380px]"
           >
             {currentStep === 'initial' && (
               <InitialStep
@@ -570,7 +576,7 @@ const primaryDisabled = '#f0f3f6'
 
 function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTopicClick, searchInputRef }: any) {
   return (
-    <div className="content-stretch flex flex-col gap-[24px] items-start w-full">
+    <div className="content-stretch flex flex-col gap-[16px] md:gap-[24px] items-start w-full">
       {/* Icon + Heading Section */}
       <div className="content-stretch flex flex-col items-start w-full">
         <div className="content-stretch flex flex-col gap-[16px] items-start w-full">
@@ -628,9 +634,9 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
               onMouseDown={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryActive)}
               onMouseUp={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
             >
-              <span className="font-['Rubik',sans-serif] font-medium text-[14px] text-white">חיפוש</span>
+              <span className="font-['Rubik',sans-serif] font-medium text-[16px]" style={{ color: searchQuery.trim() ? '#ffffff' : '#8596af' }}>חיפוש</span>
               <svg className="size-[17px]" fill="none" viewBox="0 0 18 18">
-                <path d={searchIconPaths.pf764100} fill="white" />
+                <path d={searchIconPaths.pf764100} fill={searchQuery.trim() ? 'white' : '#8596af'} />
               </svg>
             </button>
           </div>
@@ -654,7 +660,7 @@ function InitialStep({ searchQuery, setSearchQuery, onSearch, quickTopics, onTop
               דוגמאות לפניות נפוצות:
             </p>
           </div>
-          <div className="gap-[12px] grid grid-cols-1 sm:grid-cols-2 w-full">
+          <div className="gap-[8px] md:gap-[12px] grid grid-cols-2 w-full">
             {quickTopics.map((topic: any) => (
               <button
                 key={topic.id}
@@ -749,7 +755,7 @@ export function OpenClarificationStep({ rawAnswer, onSubmit }: any) {
                 className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[8px]"
                 style={{ backgroundColor: userInput.trim() ? primaryBg : primaryDisabled }}
               >
-                <span className="font-['Rubik',sans-serif] font-medium text-[14px] text-white">חיפוש</span>
+                <span className="font-['Rubik',sans-serif] font-medium text-[16px]" style={{ color: userInput.trim() ? '#ffffff' : '#8596af' }}>חיפוש</span>
               </button>
             </div>
           </div>
@@ -823,9 +829,9 @@ export function ClarificationStep({ onBack, onSubmit }: any) {
                 onMouseDown={(e) => clarificationQuery.trim() && (e.currentTarget.style.backgroundColor = primaryActive)}
                 onMouseUp={(e) => clarificationQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
               >
-                <span className="font-['Rubik',sans-serif] font-medium text-[14px] text-white">חיפוש</span>
+                <span className="font-['Rubik',sans-serif] font-medium text-[16px]" style={{ color: clarificationQuery.trim() ? '#ffffff' : '#8596af' }}>חיפוש</span>
                 <svg className="size-[17px]" fill="none" viewBox="0 0 18 18">
-                  <path d={searchIconPaths.pf764100} fill="white" />
+                  <path d={searchIconPaths.pf764100} fill={clarificationQuery.trim() ? 'white' : '#8596af'} />
                 </svg>
               </button>
             </div>
@@ -1227,14 +1233,16 @@ function SearchBarSection({ searchQuery, setSearchQuery, onSearch, onClear }: an
             <button
               type="submit"
               disabled={!searchQuery.trim()}
-              className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[40px] px-4 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
+              className="disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 h-[38px] px-5 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2"
               style={{ backgroundColor: searchQuery.trim() ? primaryBg : primaryDisabled }}
               onMouseEnter={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
               onMouseLeave={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryBg)}
+              onMouseDown={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryActive)}
+              onMouseUp={(e) => searchQuery.trim() && (e.currentTarget.style.backgroundColor = primaryHover)}
             >
-              <span className="font-['Rubik',sans-serif] font-medium text-[14px] text-white">חיפוש</span>
-              <svg className="size-[18px]" fill="none" viewBox="0 0 18 18">
-                <path d={searchIconPaths.pf764100} fill="white" />
+              <span className="font-['Rubik',sans-serif] font-medium text-[16px]" style={{ color: searchQuery.trim() ? '#ffffff' : '#8596af' }}>חיפוש</span>
+              <svg className="size-[17px]" fill="none" viewBox="0 0 18 18">
+                <path d={searchIconPaths.pf764100} fill={searchQuery.trim() ? 'white' : '#8596af'} />
               </svg>
             </button>
           </div>
@@ -1247,9 +1255,11 @@ function SearchBarSection({ searchQuery, setSearchQuery, onSearch, onClear }: an
 function Footer() {
   return (
     <div className="w-full bg-[#f7f8fa] border-t border-[#e0e0e0]">
-      <div className="w-full max-w-[1200px] mx-auto px-6 py-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-[14px]">
+      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-6 py-4 md:py-5">
+        {/* Mobile: stacked | Desktop: single row */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+          {/* Row 1 (mobile) / Left (desktop): links */}
+          <div className="flex items-center gap-3 md:gap-4 text-[13px] md:text-[14px]">
             <button className="font-['Rubik',sans-serif] leading-[20px] text-[#6b6b8e] hover:text-[#0068f5] hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2" dir="auto">
               נגישות
             </button>
@@ -1262,12 +1272,14 @@ function Footer() {
               אודות האתר
             </button>
           </div>
-          <div className="flex-1 text-center">
-            <button className="font-['Rubik',sans-serif] text-[14px] leading-[20px] text-[#6b6b8e] hover:text-[#0068f5] hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2" dir="auto">
+          {/* Row 2 (mobile) / Center (desktop): feedback */}
+          <div className="md:flex-1 md:text-center">
+            <button className="font-['Rubik',sans-serif] text-[13px] md:text-[14px] leading-[20px] text-[#6b6b8e] hover:text-[#0068f5] hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-[#0068f5] focus-visible:outline-offset-2" dir="auto">
               נשמח לשמוע את דעתך על מילוי הטופס
             </button>
           </div>
-          <div className="text-left">
+          {/* Row 3 (mobile) / Right (desktop): version */}
+          <div className="md:text-left">
             <p className="font-['Rubik',sans-serif] text-[12px] leading-[18px] text-[#6b6b8e]" dir="auto">
               גירסת טופס: 18.0.0
             </p>

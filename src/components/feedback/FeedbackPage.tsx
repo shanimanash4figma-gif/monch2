@@ -10,6 +10,7 @@ import { getFormMismatch } from "../../utils/formMismatch"
 import { AnswerPreview } from "./AnswerPreview"
 import { FeedbackForm } from "./FeedbackForm"
 import type { ActionType, FeedbackFormState, FeedbackRecord } from "../../types/feedback"
+import { saveFeedback, updateFeedback, loadAllFeedbacks } from "../../lib/feedbackService"
 
 const REVIEWERS = ["אודיה", "יעקב", "משה", "שני"]
 const REVIEWER_COLORS: Record<string, string> = {
@@ -22,6 +23,7 @@ const REVIEWER_COLORS: Record<string, string> = {
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface SavedRecord extends FeedbackRecord {
   id: string
+  _firestoreId?: string   // מזהה Firestore לצורך עדכון
   question?: string
   rawAnswer?: string
   systemActionType?: ActionType
@@ -146,6 +148,42 @@ function SavedFeedbackCard({
       )}
     </div>
   )
+}
+
+// ── EC2 Server API ─────────────────────────────────────────────────────────────
+async function sendToServer(record: object) {
+  try {
+    await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record),
+    })
+  } catch {
+    // Fail silently — localStorage שומר נתונים מקומית כגיבוי
+  }
+}
+
+async function loadFromServer(): Promise<SavedRecord[]> {
+  const res = await fetch("/api/feedback")
+  if (!res.ok) throw new Error("Server error")
+  return res.json()
+}
+
+// ── Google Sheets Webhook ──────────────────────────────────────────────────────
+const SHEETS_WEBHOOK_URL = ""
+
+async function sendToSheets(record: object) {
+  if (!SHEETS_WEBHOOK_URL) return
+  try {
+    await fetch(SHEETS_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record),
+    })
+  } catch {
+    // Fail silently
+  }
 }
 
 // ── JSON viewer modal ──────────────────────────────────────────────────────────
@@ -292,7 +330,7 @@ function JsonModal({ records, onClose, onImport }: {
 
         <div className="px-5 py-2.5 border-t border-[#1e293b] shrink-0 flex items-center justify-end gap-3">
           <span className="font-['Rubik',sans-serif] text-[10px] text-[#334155]">
-            Esc לסגירה · נשמר אוטומטית ב-localStorage
+            Esc לסגירה · נשמר בשרת EC2 + localStorage
           </span>
         </div>
       </div>
@@ -667,11 +705,38 @@ export function FeedbackPage() {
       return []
     }
   })
+  const [firestoreLoaded, setFirestoreLoaded] = useState(false)
   const [activeTab, setActiveTab] = useState<"form" | "overview">("form")
   const [editingId, setEditingId] = useState<string | null>(null)
   const [jsonModalOpen, setJsonModalOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const [panelWidth, setPanelWidth] = useState(420)
+
+  // טעינה מהשרת באתחול — מקור האמת הוא ה-EC2 server
+  useEffect(() => {
+    loadFromServer()
+      .then((remote) => {
+        if (remote.length === 0) return
+        setSavedFeedbacks(remote)
+        // sync server data to localStorage as local cache
+        try { localStorage.setItem(LS_KEY, JSON.stringify(remote)) } catch { /* quota */ }
+        setFirestoreLoaded(true)
+      })
+      .catch(() => {
+        // שרת לא זמין — ממשיכים עם localStorage כגיבוי
+        loadAllFeedbacks()
+          .then((remote) => {
+            if (remote.length === 0) return
+            setSavedFeedbacks((local) => {
+              const localIds = new Set(local.map((r) => r.id))
+              const remoteNew = (remote as SavedRecord[]).filter((r) => !localIds.has(r.id))
+              return [...remoteNew, ...local]
+            })
+            setFirestoreLoaded(true)
+          })
+          .catch(() => { /* ממשיכים עם localStorage */ })
+      })
+  }, [])
 
   // Auto-persist to localStorage on every change
   useEffect(() => {
@@ -679,6 +744,9 @@ export function FeedbackPage() {
       localStorage.setItem(LS_KEY, JSON.stringify(savedFeedbacks))
     } catch { /* quota exceeded */ }
   }, [savedFeedbacks])
+
+  // מדכא warning על firestoreLoaded — ישמש בעתיד לסינדיקטור טעינה
+  void firestoreLoaded
 
   const item = EVALUATION_ITEMS[currentIndex]
   const total = EVALUATION_ITEMS.length
@@ -771,9 +839,23 @@ export function FeedbackPage() {
 
   const handleSubmit = (state: FeedbackFormState) => {
     if (editingId) {
+      const existing = savedFeedbacks.find((r) => r.id === editingId)
+      const updatedRecord: SavedRecord = {
+        ...existing,
+        ...state,
+        id: editingId,
+        reviewerName: reviewer,
+        updatedAt: new Date().toISOString(),
+      } as SavedRecord
       setSavedFeedbacks((prev) =>
-        prev.map((r) => r.id === editingId ? { ...r, ...state, reviewerName: reviewer, updatedAt: new Date().toISOString() } : r)
+        prev.map((r) => r.id === editingId ? updatedRecord : r)
       )
+      // שמירת העדכון בשרת EC2 — POST ידרוס את הרשומה הקיימת לפי ID
+      sendToServer(updatedRecord)
+      // עדכון ב-Firestore אם יש מזהה
+      if (existing?._firestoreId) {
+        updateFeedback(existing._firestoreId, updatedRecord as Record<string, unknown>).catch(() => {})
+      }
       setEditingId(null)
     } else {
       const resolvedMain = state.correctedMainTopic
@@ -825,6 +907,18 @@ export function FeedbackPage() {
         updatedAt: new Date().toISOString(),
       }
       setSavedFeedbacks((prev) => [record, ...prev])
+      // שמירה בשרת EC2 — מקור האמת הראשי
+      sendToServer(record)
+      // שמירה ב-Firestore כגיבוי נוסף
+      saveFeedback(record as Record<string, unknown>)
+        .then((firestoreId) => {
+          setSavedFeedbacks((prev) =>
+            prev.map((r) => r.id === record.id ? { ...r, _firestoreId: firestoreId } : r)
+          )
+        })
+        .catch(() => {
+          // Firebase לא זמין — EC2 ו-localStorage שומרים את הנתונים
+        })
     }
   }
 

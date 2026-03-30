@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { PublicInquiryPageWithSmartNav } from "./components/PublicInquiryPageWithSmartNav";
 import { DesignSystemPage } from "./components/DesignSystemPage";
 import { FeedbackPage } from "./components/feedback/FeedbackPage";
+import { ErrorAnalysisPage } from "./components/error-analysis/ErrorAnalysisPage";
 
 export const router = createBrowserRouter([
   {
@@ -15,5 +16,9 @@ export const router = createBrowserRouter([
   {
     path: "/feedback",
     Component: FeedbackPage,
+  },
+  {
+    path: "/error-analysis",
+    Component: ErrorAnalysisPage,
   },
 ]);

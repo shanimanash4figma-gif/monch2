@@ -2072,6 +2072,7 @@ const NAV_SECTIONS = [
   { id: "icons", label: "✦ אייקונים" },
   { id: "components", label: "⬜ קומפוננטות" },
   { id: "screens", label: "🖥 מסכים + Frames" },
+  { id: "devhandoff", label: "📋 Dev Handoff" },
   { id: "figma", label: "◈ Figma Handoff" },
   { id: "notes", label: "⚙️ הנחיות Dev" },
 ];
@@ -2505,6 +2506,375 @@ function FigmaHandoffSection() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// ─── DEV HANDOFF SECTION ─────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════════════════
+
+interface HandoffRow { label: string; value: string; note?: string }
+
+function HandoffTable({ rows, cols }: { rows: HandoffRow[]; cols: [string, string, string?] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-right min-w-[460px]" dir="rtl">
+        <thead>
+          <tr className="border-b border-[#e8edf5]">
+            {cols.map((c, i) => c && (
+              <th key={i} className="pb-2 text-[10px] font-semibold text-[#7a93b8] uppercase tracking-wide font-['Rubik',sans-serif] text-right px-2 first:pl-0 last:pr-0">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-b border-[#f1f5fb] last:border-0">
+              <td className="py-2 pr-0 pl-2 text-[12px] font-medium text-[#0c3058] font-['Rubik',sans-serif] whitespace-nowrap">{r.label}</td>
+              <td className="py-2 px-2 font-mono text-[11px] text-[#4a5e78]">{r.value}</td>
+              {cols[2] !== undefined && <td className="py-2 pl-0 pr-2 text-[11px] text-[#9aadcc] font-['Rubik',sans-serif]">{r.note ?? ""}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function HandoffSubTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[10px] font-semibold text-[#7a93b8] uppercase tracking-wider mb-3 font-['Rubik',sans-serif] mt-5 first:mt-0">{children}</p>
+  );
+}
+
+interface ScreenHandoff {
+  id: string; title: string; subtitle: string; color: string;
+  layout: HandoffRow[];
+  components: HandoffRow[];
+  icons: HandoffRow[];
+  states: HandoffRow[];
+  spacing: HandoffRow[];
+}
+
+const HANDOFF_SCREENS: ScreenHandoff[] = [
+  {
+    id: "S1", title: "S1 — מסך פתיחה", subtitle: "currentStep === 'initial'", color: "#0B5394",
+    layout: [
+      { label: "Page wrapper", value: "min-h-screen bg-[#f3f7fd] flex flex-col items-center", note: "100vw" },
+      { label: "Gov Header", value: "w-full h-[52px] sticky top-0 z-30", note: "gradient bg" },
+      { label: "Content area", value: "flex-1 w-full flex flex-col items-center px-4 md:px-6 py-6", note: "mobile: 343px | desktop: ~61% vw" },
+      { label: "Card", value: "w-full max-w-[780px] bg-white rounded-[14px]", note: "shadow-card" },
+      { label: "Page Header (in card)", value: "flex items-center gap-3 px-5 py-4 border-b border-[#e3e9f3]", note: "h: auto" },
+      { label: "Card body", value: "px-5 md:px-8 py-8 flex flex-col items-center gap-5", note: "centered" },
+      { label: "AI Icon circle", value: "size-[64px] rounded-full flex items-center justify-center", note: "gradient bg" },
+      { label: "Search Textarea", value: "w-full min-h-[80px] max-h-[200px] resize-none px-4 py-3", note: "overflow-y-auto" },
+      { label: "Search Button", value: "w-full h-[48px] rounded-[10px]", note: "disabled when empty" },
+      { label: "Quick Topics wrap", value: "flex flex-wrap gap-2 justify-center w-full", note: "sm: grid-cols-2" },
+    ],
+    components: [
+      { label: "GovHeader", value: "<header> sticky", note: "gradient bg, GovLogo SVG + nav links" },
+      { label: "PageHeader", value: "<div> border-b", note: "AI icon sm + ministry title + ministry image" },
+      { label: "AIIconCircle", value: "<div> rounded-full", note: "gradient, newSearchSvgPaths" },
+      { label: "SearchTextarea", value: "<textarea>", note: "dir=rtl, rows auto-grow, placeholder Hebrew" },
+      { label: "SearchButton", value: "<button> primary", note: "disabled={query.length===0}" },
+      { label: "CharCounter", value: "<span>", note: "query.length / 500 · hidden when 0" },
+      { label: "QuickTopicChip", value: "<button> chip", note: "onClick → set query + submit" },
+    ],
+    icons: [
+      { label: "AI Search (header)", value: "newSearchSvgPaths · svg-w5s8le89s9", note: "fill=white 12×12" },
+      { label: "AI Search (hero)", value: "newSearchSvgPaths · svg-w5s8le89s9", note: "fill=white 28×28" },
+      { label: "Ministry image", value: "imgImage · figma:asset/a221...", note: "34×34 rounded-[6px]" },
+    ],
+    states: [
+      { label: "SearchButton default", value: "bg-[#0068f5] text-white cursor-pointer", note: "query.length > 0" },
+      { label: "SearchButton disabled", value: "bg-[#f0f3f6] text-[#8596af] cursor-not-allowed", note: "query === ''" },
+      { label: "SearchButton hover", value: "bg-[#0057cc]", note: "onMouseEnter" },
+      { label: "SearchButton active", value: "bg-[#0045a3]", note: "onMouseDown" },
+      { label: "Textarea focus", value: "border-[#0068f5] outline-none", note: "focus-visible" },
+      { label: "Chip hover", value: "bg-[#e8edf5] border-[#0068f5]", note: "onMouseEnter" },
+      { label: "Chip active", value: "bg-[#dce5f0] scale-[0.97]", note: "onMouseDown" },
+    ],
+    spacing: [
+      { label: "Card padding H", value: "px-5 md:px-8", note: "20px / 32px" },
+      { label: "Card padding V", value: "py-8", note: "32px" },
+      { label: "Body gap", value: "gap-5", note: "20px between sections" },
+      { label: "Header padding", value: "px-5 py-4", note: "20px / 16px" },
+      { label: "Chip gap", value: "gap-2", note: "8px" },
+      { label: "Gov header H pad", value: "px-4 md:px-6", note: "16px / 24px" },
+      { label: "Card border-radius", value: "rounded-[14px]", note: "14px" },
+      { label: "Card shadow", value: "0px 4px 16px rgba(6,77,173,0.13)", note: "Shadow/Card token" },
+    ],
+  },
+  {
+    id: "S2", title: "S2 — מסך טעינה", subtitle: "currentStep === 'searching'", color: "#073763",
+    layout: [
+      { label: "Page wrapper", value: "same as S1", note: "identical shell" },
+      { label: "Card", value: "same as S1 max-w-[780px]", note: "" },
+      { label: "UserQueryDisplay", value: "w-full bg-[#f3f7fd] rounded-[10px] px-4 py-3", note: "above loader" },
+      { label: "Loader area", value: "flex flex-col items-center gap-4 py-10", note: "centered vertically" },
+      { label: "Spinner", value: "size-[48px]", note: "Loader48Px component" },
+      { label: "Shimmer text", value: "h-[14px] w-[220px] md:w-[320px] rounded-[4px]", note: "animated gradient" },
+    ],
+    components: [
+      { label: "UserQueryDisplay", value: "<div> bg-[#f3f7fd]", note: "shows query text, edit button" },
+      { label: "EditButton (ערוך)", value: "<button> text-link", note: "onClick → step='initial'" },
+      { label: "Loader48Px", value: "<svg> animated", note: "import Loader48Px" },
+      { label: "ShimmerLine ×3", value: "<div> CSS shimmer", note: "staggered widths: 220/180/140px" },
+    ],
+    icons: [
+      { label: "Loader Spinner", value: "Loader48Px · imports/Loader48Px.tsx", note: "48×48 CSS animation" },
+    ],
+    states: [
+      { label: "Shimmer animation", value: "backgroundPosition 200%→-200%", note: "2.5s linear infinite" },
+      { label: "EditButton hover", value: "text-[#0045a3] underline", note: "" },
+      { label: "Auto-transition", value: "setTimeout(800ms) → detectTopic()", note: "no user interaction" },
+    ],
+    spacing: [
+      { label: "Loader area V pad", value: "py-10", note: "40px top/bottom" },
+      { label: "Loader gap", value: "gap-4", note: "16px" },
+      { label: "Shimmer gap", value: "gap-3", note: "12px between lines" },
+      { label: "UserQueryDisplay", value: "px-4 py-3 rounded-[10px]", note: "16px / 12px" },
+    ],
+  },
+  {
+    id: "S3", title: "S3 — הבהרה (לא זוהה נושא)", subtitle: "currentStep === 'clarification'", color: "#CC6600",
+    layout: [
+      { label: "Page wrapper + Card", value: "same as S1", note: "" },
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "Warning Alert", value: "w-full rounded-[10px] border border-[#FFA94D] bg-[#FFF8F0]", note: "border-r-4 RTL accent" },
+      { label: "Alert accent stripe", value: "border-r-[4px] border-[#FF8C00]", note: "RTL: right side" },
+      { label: "Rephrase Textarea", value: "w-full min-h-[80px] rounded-[10px] border", note: "same as S1 textarea" },
+      { label: "Submit Button", value: "w-full h-[48px] rounded-[10px]", note: "same as S1 search btn" },
+    ],
+    components: [
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "WarningAlert", value: "<div> bg-[#FFF8F0] border-[#FFA94D]", note: "AlertTriangle icon + text" },
+      { label: "RephraseTextarea", value: "<textarea>", note: "same props as S1 textarea" },
+      { label: "SubmitButton", value: "<button> primary", note: "disabled when textarea empty" },
+    ],
+    icons: [
+      { label: "AlertTriangle", value: "lucide-react AlertTriangle", note: "size=16 color=#FF8C00" },
+    ],
+    states: [
+      { label: "WarningAlert border", value: "border-[#FFA94D] border-r-[4px] border-r-[#FF8C00]", note: "RTL — right leading edge" },
+      { label: "Textarea focus", value: "border-[#0068f5]", note: "same as S1" },
+      { label: "Button disabled", value: "bg-[#f0f3f6] text-[#8596af]", note: "when textarea === ''" },
+      { label: "Button enabled", value: "bg-[#0068f5] text-white", note: "" },
+    ],
+    spacing: [
+      { label: "Alert padding", value: "px-4 py-3", note: "16px / 12px" },
+      { label: "Alert icon gap", value: "gap-2.5", note: "10px" },
+      { label: "Alert accent width", value: "border-r-[4px]", note: "4px right border" },
+      { label: "Section gap", value: "gap-4", note: "16px between alert / textarea / btn" },
+    ],
+  },
+  {
+    id: "S4", title: "S4 — הבהרה חלקית", subtitle: "currentStep === 'partial-clarification'", color: "#4a5e78",
+    layout: [
+      { label: "Page wrapper + Card", value: "same as S1", note: "" },
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "Info Alert", value: "w-full rounded-[10px] border border-[#93C5FD] bg-[#EFF6FF]", note: "border-r-4 blue accent" },
+      { label: "Options list", value: "flex flex-col gap-2 w-full", note: "3 option buttons" },
+      { label: "Option Button", value: "w-full text-right px-4 py-3 rounded-[10px] border", note: "numbered: 1/2/3" },
+      { label: "Free text row", value: "flex gap-2 w-full", note: "input + send icon button" },
+      { label: "Send button", value: "size-[40px] rounded-[10px] shrink-0", note: "gradient bg" },
+    ],
+    components: [
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "InfoAlert", value: "<div> bg-[#EFF6FF] border-[#93C5FD]", note: "blue info — border-r-4" },
+      { label: "OptionButton ×3", value: "<button> border rounded-[10px]", note: "onClick → submit with option text" },
+      { label: "FreeTextInput", value: "<input>", note: "dir=rtl, flex-1" },
+      { label: "SendButton", value: "<button> size-[40px]", note: "gradient bg, send SVG icon" },
+    ],
+    icons: [
+      { label: "Info icon", value: "lucide-react Info or custom SVG", note: "size=16 color=#3B82F6" },
+      { label: "Send/Arrow", value: "newDesignSvgPaths · svg-5dptxl6sir", note: "fill=white 16×16" },
+    ],
+    states: [
+      { label: "OptionButton default", value: "bg-white border-[#e3e9f3] text-[#0c3058]", note: "" },
+      { label: "OptionButton hover", value: "bg-[#f3f7fd] border-[#0068f5]", note: "onMouseEnter" },
+      { label: "OptionButton active", value: "bg-[#e8edf5] scale-[0.98]", note: "onMouseDown" },
+      { label: "SendButton disabled", value: "opacity-40 cursor-not-allowed", note: "freeText === ''" },
+      { label: "FreeTextInput focus", value: "border-[#0068f5] outline-none", note: "" },
+    ],
+    spacing: [
+      { label: "Alert padding", value: "px-4 py-3", note: "same as S3" },
+      { label: "Alert accent", value: "border-r-[4px] border-r-[#3B82F6]", note: "blue RTL" },
+      { label: "Option padding", value: "px-4 py-3", note: "16px / 12px" },
+      { label: "Options gap", value: "gap-2", note: "8px between options" },
+      { label: "Free text input H", value: "px-3 py-2", note: "12px / 8px" },
+      { label: "Section gap", value: "gap-4", note: "16px" },
+    ],
+  },
+  {
+    id: "S5", title: "S5 — תוצאות", subtitle: "currentStep === 'results'", color: "#0B7A3E",
+    layout: [
+      { label: "Page wrapper + Card", value: "same as S1", note: "" },
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "Results Card", value: "w-full rounded-[12px] border border-[#e3e9f3] bg-white", note: "inner card inside main card" },
+      { label: "Topic label row", value: "flex items-center gap-2 px-5 py-4 border-b", note: "vIcon + main topic + subtopic" },
+      { label: "Links list", value: "flex flex-col divide-y divide-[#f1f5fb]", note: "1–4 links" },
+      { label: "Link item", value: "flex items-start gap-3 px-5 py-3.5", note: "pencil icon + text" },
+      { label: "CTA Button", value: "w-full h-[48px] mx-auto max-w-full rounded-[10px]", note: "gradient bg" },
+      { label: "Accordion toggle", value: "w-full flex items-center justify-between px-5 py-3", note: "ChevronUp/Down" },
+      { label: "Additional topic cards", value: "flex flex-col gap-2 px-5 pb-4", note: "collapsible" },
+      { label: "Bottom link", value: "text-center text-[13px] underline text-[#0068f5]", note: "target=_blank" },
+    ],
+    components: [
+      { label: "UserQueryDisplay", value: "same as S2", note: "" },
+      { label: "ResultsCard", value: "<div> rounded-[12px] border", note: "inner card" },
+      { label: "VIcon", value: "<img> imgVIcon", note: "24×24 — green check" },
+      { label: "TopicLabel", value: "<span> text-[13px] text-[#7a93b8]", note: "main | sub" },
+      { label: "LinkItem", value: "<a> underline target=_blank", note: "pencil icon + link text" },
+      { label: "CTAButton", value: "<button> gradient w-full h-[48px]", note: "לא מצאתי תשובה..." },
+      { label: "AdditionalAccordion", value: "<button> + AnimatePresence", note: "showAdditionalTopics state" },
+      { label: "AdditionalTopicCard", value: "<button> border rounded-[8px]", note: "onClick → re-run with new topic" },
+      { label: "BottomLink", value: "<a> external link", note: "gov.il link" },
+    ],
+    icons: [
+      { label: "V check icon", value: "imgVIcon · figma:asset/1b29...", note: "24×24" },
+      { label: "Pencil / link icon", value: "pencilSvgPaths · svg-wkk9euaaor", note: "fill=#0068f5 16×16" },
+      { label: "Result icon", value: "resultSvgPaths · svg-aopyuz4qpf", note: "header decoration" },
+      { label: "ChevronUp", value: "lucide-react ChevronUp", note: "size=16 accordion open" },
+      { label: "ChevronDown", value: "lucide-react ChevronDown", note: "size=16 accordion closed" },
+      { label: "Manual select icon", value: "manualSelectionSvgPaths · svg-2lxjg24eou", note: "additional topic cards" },
+    ],
+    states: [
+      { label: "LinkItem default", value: "text-[#0068f5] underline", note: "" },
+      { label: "LinkItem hover", value: "text-[#0045a3]", note: "onMouseEnter" },
+      { label: "CTAButton hover", value: "opacity-90", note: "gradient remains" },
+      { label: "CTAButton active", value: "opacity-80 scale-[0.99]", note: "onMouseDown" },
+      { label: "Accordion open", value: "ChevronUp visible + content AnimatePresence", note: "showAdditionalTopics=true" },
+      { label: "Accordion closed", value: "ChevronDown + content height:0", note: "showAdditionalTopics=false" },
+      { label: "AdditionalCard hover", value: "bg-[#f3f7fd] border-[#0068f5]", note: "onMouseEnter" },
+    ],
+    spacing: [
+      { label: "Results Card radius", value: "rounded-[12px]", note: "12px" },
+      { label: "Topic row padding", value: "px-5 py-4", note: "20px / 16px" },
+      { label: "Link item padding", value: "px-5 py-3.5", note: "20px / 14px" },
+      { label: "CTA button margin", value: "mt-4 px-5 pb-4", note: "outside card bottom" },
+      { label: "Accordion padding", value: "px-5 py-3", note: "20px / 12px" },
+      { label: "Additional cards gap", value: "gap-2 px-5 pb-4", note: "8px" },
+      { label: "Bottom link margin", value: "mt-3 pb-6", note: "12px top / 24px bottom" },
+    ],
+  },
+];
+
+function ScreenHandoffCard({ screen }: { screen: ScreenHandoff }) {
+  const [tab, setTab] = useState<"layout" | "components" | "states" | "spacing">("layout");
+  const tabs: { id: typeof tab; label: string }[] = [
+    { id: "layout", label: "Layout" },
+    { id: "components", label: "Components & Icons" },
+    { id: "states", label: "States" },
+    { id: "spacing", label: "Spacing & Effects" },
+  ];
+  return (
+    <div className="bg-white rounded-[12px] border border-[#c3cfe7] overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#e8edf5]" style={{ backgroundColor: screen.color + "10" }}>
+        <div className="flex items-center gap-3">
+          <span className="px-2.5 py-1 rounded-[6px] text-[11px] font-mono text-white font-semibold" style={{ backgroundColor: screen.color }}>{screen.id}</span>
+          <div>
+            <p className="font-['Rubik',sans-serif] text-[14px] font-semibold text-[#0c3058]">{screen.title}</p>
+            <code className="text-[10px] text-[#7a93b8] font-mono">{screen.subtitle}</code>
+          </div>
+        </div>
+      </div>
+      {/* Tab switcher */}
+      <div className="flex border-b border-[#e8edf5] overflow-x-auto">
+        {tabs.map(t => (
+          <button key={t.id} onClick={() => setTab(t.id)}
+            className={`shrink-0 px-4 py-2.5 text-[12px] font-['Rubik',sans-serif] border-b-2 transition-colors whitespace-nowrap ${tab === t.id ? "border-[#0B5394] text-[#0B5394] font-medium" : "border-transparent text-[#7a93b8] hover:text-[#0c3058]"}`}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {/* Content */}
+      <div className="p-5">
+        {tab === "layout" && (
+          <>
+            <HandoffSubTitle>מבנה Layout — Desktop 1280px / Mobile 375px</HandoffSubTitle>
+            <div className="bg-[#f9fafb] rounded-[8px] px-3 py-2 mb-4 text-[11px] font-mono text-[#4a5e78]">
+              Card: max-w-[780px] · <strong>{Math.round(780 / 1280 * 100)}%</strong> of 1280px viewport · Mobile: full-width −32px padding
+            </div>
+            <HandoffTable rows={screen.layout} cols={["אלמנט", "Classes / Value", "הערה"]} />
+          </>
+        )}
+        {tab === "components" && (
+          <>
+            <HandoffSubTitle>קומפוננטות</HandoffSubTitle>
+            <HandoffTable rows={screen.components} cols={["שם", "Element / Props", "תפקיד"]} />
+            <HandoffSubTitle>אייקונים</HandoffSubTitle>
+            <HandoffTable rows={screen.icons} cols={["שם", "Import / File", "גודל / הערה"]} />
+          </>
+        )}
+        {tab === "states" && (
+          <>
+            <HandoffSubTitle>States — כל המצבים האינטראקטיביים</HandoffSubTitle>
+            <HandoffTable rows={screen.states} cols={["אלמנט + State", "CSS / Value", "תנאי"]} />
+          </>
+        )}
+        {tab === "spacing" && (
+          <>
+            <HandoffSubTitle>Spacing, Border-radius & Shadows</HandoffSubTitle>
+            <HandoffTable rows={screen.spacing} cols={["אלמנט", "CSS Token", "ערך"]} />
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {[
+                { label: "Shadow/Card", value: "0px 4px 16px rgba(6,77,173,0.13)" },
+                { label: "Shadow/AIIcon", value: "0px 2px 10px rgba(12,48,88,0.28)" },
+                { label: "Border color", value: "#e3e9f3 (default)" },
+                { label: "Focus border", value: "#0068f5 (2px outline)" },
+              ].map(s => (
+                <div key={s.label} className="bg-[#f9fafb] rounded-[8px] p-3">
+                  <p className="text-[10px] font-semibold text-[#7a93b8] uppercase tracking-wide mb-1 font-['Rubik',sans-serif]">{s.label}</p>
+                  <code className="text-[11px] text-[#0c3058] font-mono">{s.value}</code>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DevHandoffSection() {
+  return (
+    <div className="space-y-6">
+      {/* Intro card */}
+      <div className="bg-white rounded-[10px] border border-[#e8edf5] p-5">
+        <p className="font-['Rubik',sans-serif] text-[13px] font-semibold text-[#0c3058] mb-2">כיצד להשתמש בטאב זה</p>
+        <div className="grid md:grid-cols-4 gap-3 mt-3">
+          {[
+            { tab: "Layout", desc: "מבנה האלמנטים, אחוזי רוחב, max-width, flex/grid" },
+            { tab: "Components & Icons", desc: "שם הקומפוננטה, ה-element, ה-import ומקור ה-SVG" },
+            { tab: "States", desc: "כל ה-states האינטראקטיביים עם CSS מדויק ותנאי הפעלה" },
+            { tab: "Spacing & Effects", desc: "padding, gap, border-radius, shadow tokens" },
+          ].map(i => (
+            <div key={i.tab} className="bg-[#f9fafb] rounded-[8px] p-3">
+              <p className="text-[11px] font-semibold text-[#0B5394] mb-1 font-mono">{i.tab}</p>
+              <p className="text-[11px] text-[#4a5e78] font-['Rubik',sans-serif] leading-relaxed">{i.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {[
+            ["Font family", "Rubik (400/500/700) — Google Fonts"],
+            ["Direction", 'dir="rtl" on all wrappers'],
+            ["Breakpoint", "md: = 768px · sm: = 640px"],
+            ["Card max-width", "max-w-[780px] = 61% of 1280px"],
+            ["Base color bg", "#f3f7fd"],
+            ["Primary color", "#0068f5 (#0057cc hover · #0045a3 active)"],
+          ].map(([k, v]) => (
+            <div key={k as string} className="flex items-center gap-1.5 bg-[#f1f5fb] rounded-[6px] px-2.5 py-1.5">
+              <span className="text-[10px] text-[#7a93b8] font-['Rubik',sans-serif]">{k}:</span>
+              <code className="text-[10px] text-[#0c3058] font-mono">{v as string}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+      {/* Per-screen cards */}
+      {HANDOFF_SCREENS.map(s => <ScreenHandoffCard key={s.id} screen={s} />)}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // ─── MAIN PAGE ──────────────────────────────────────────────────────────────
 // ═══════════════════════════════════════════════════════════════════════════════
 export function DesignSystemPage() {
@@ -2523,7 +2893,15 @@ export function DesignSystemPage() {
           <Palette size={14} className="text-white/70" />
           <p className="text-white text-[13px] font-['Rubik',sans-serif] font-medium">Design System · Dev Delivery</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <a
+            href="/dev_corrections.docx"
+            download="dev_corrections.docx"
+            className="hidden md:flex items-center gap-1.5 text-[12px] font-['Rubik',sans-serif] text-white/90 hover:text-white border border-white/30 bg-white/10 hover:bg-white/20 transition-all px-3 py-1 rounded-[4px]"
+          >
+            <Monitor size={12} />
+            מסמך תיקונים למפתח
+          </a>
           <Tag label="v1.0" color="rgba(255,255,255,0.2)" />
           <span className="text-[10px] text-white/40 font-['Rubik',sans-serif]">IGDS · RTL</span>
         </div>
@@ -2853,6 +3231,12 @@ export function DesignSystemPage() {
           </div>
         </section>
 
+        {/* ═══ DEV HANDOFF ═════════════════════════════════════════════════════ */}
+        <section id="devhandoff">
+          <SectionTitle note="Layout · Components · Icons · States · Spacing — לכל מסך">Dev Handoff — מפרט מפורט לפיתוח</SectionTitle>
+          <DevHandoffSection />
+        </section>
+
         {/* ═══ FIGMA HANDOFF ═══════════════════════════════════════════════════ */}
         <section id="figma">
           <SectionTitle note="מסך פתיחה (S1) — Layer hierarchy, Auto Layout, Text/Color/Effect Styles">Figma Handoff</SectionTitle>
@@ -2892,9 +3276,19 @@ export function DesignSystemPage() {
         {/* Footer */}
         <div className="border-t border-[#e8edf5] pt-6 flex items-center justify-between flex-wrap gap-3">
           <p className="text-[11px] text-[#9aadcc] font-['Rubik',sans-serif]">Design System v1.0 · IGDS Compliant · RTL · משרד הבינוי והשיכון</p>
-          <Link to="/" className="flex items-center gap-2 text-[13px] text-[#0B5394] hover:underline font-['Rubik',sans-serif]">
-            <ArrowLeft size={13} />חזרה לאפליקציה
-          </Link>
+          <div className="flex items-center gap-4">
+            <a
+              href="/dev_corrections.docx"
+              download="dev_corrections.docx"
+              className="flex items-center gap-2 text-[13px] font-['Rubik',sans-serif] text-white bg-[#0B5394] hover:bg-[#073763] transition-colors px-3 py-1.5 rounded-[6px]"
+            >
+              <Monitor size={13} />
+              הורד מסמך תיקונים למפתח
+            </a>
+            <Link to="/" className="flex items-center gap-2 text-[13px] text-[#0B5394] hover:underline font-['Rubik',sans-serif]">
+              <ArrowLeft size={13} />חזרה לאפליקציה
+            </Link>
+          </div>
         </div>
       </div>
     </div>
