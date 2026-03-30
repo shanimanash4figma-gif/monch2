@@ -10,7 +10,6 @@ import { getFormMismatch } from "../../utils/formMismatch"
 import { AnswerPreview } from "./AnswerPreview"
 import { FeedbackForm } from "./FeedbackForm"
 import type { ActionType, FeedbackFormState, FeedbackRecord } from "../../types/feedback"
-import { saveFeedback, updateFeedback, loadAllFeedbacks } from "../../lib/feedbackService"
 
 const REVIEWERS = ["אודיה", "יעקב", "משה", "שני"]
 const REVIEWER_COLORS: Record<string, string> = {
@@ -705,7 +704,6 @@ export function FeedbackPage() {
       return []
     }
   })
-  const [firestoreLoaded, setFirestoreLoaded] = useState(false)
   const [activeTab, setActiveTab] = useState<"form" | "overview">("form")
   const [editingId, setEditingId] = useState<string | null>(null)
   const [jsonModalOpen, setJsonModalOpen] = useState(false)
@@ -718,23 +716,10 @@ export function FeedbackPage() {
       .then((remote) => {
         if (remote.length === 0) return
         setSavedFeedbacks(remote)
-        // sync server data to localStorage as local cache
         try { localStorage.setItem(LS_KEY, JSON.stringify(remote)) } catch { /* quota */ }
-        setFirestoreLoaded(true)
       })
       .catch(() => {
         // שרת לא זמין — ממשיכים עם localStorage כגיבוי
-        loadAllFeedbacks()
-          .then((remote) => {
-            if (remote.length === 0) return
-            setSavedFeedbacks((local) => {
-              const localIds = new Set(local.map((r) => r.id))
-              const remoteNew = (remote as SavedRecord[]).filter((r) => !localIds.has(r.id))
-              return [...remoteNew, ...local]
-            })
-            setFirestoreLoaded(true)
-          })
-          .catch(() => { /* ממשיכים עם localStorage */ })
       })
   }, [])
 
@@ -744,9 +729,6 @@ export function FeedbackPage() {
       localStorage.setItem(LS_KEY, JSON.stringify(savedFeedbacks))
     } catch { /* quota exceeded */ }
   }, [savedFeedbacks])
-
-  // מדכא warning על firestoreLoaded — ישמש בעתיד לסינדיקטור טעינה
-  void firestoreLoaded
 
   const item = EVALUATION_ITEMS[currentIndex]
   const total = EVALUATION_ITEMS.length
@@ -850,12 +832,8 @@ export function FeedbackPage() {
       setSavedFeedbacks((prev) =>
         prev.map((r) => r.id === editingId ? updatedRecord : r)
       )
-      // שמירת העדכון בשרת EC2 — POST ידרוס את הרשומה הקיימת לפי ID
+      // שמירת העדכון בשרת EC2
       sendToServer(updatedRecord)
-      // עדכון ב-Firestore אם יש מזהה
-      if (existing?._firestoreId) {
-        updateFeedback(existing._firestoreId, updatedRecord as Record<string, unknown>).catch(() => {})
-      }
       setEditingId(null)
     } else {
       const resolvedMain = state.correctedMainTopic
@@ -907,18 +885,8 @@ export function FeedbackPage() {
         updatedAt: new Date().toISOString(),
       }
       setSavedFeedbacks((prev) => [record, ...prev])
-      // שמירה בשרת EC2 — מקור האמת הראשי
+      // שמירה בשרת EC2
       sendToServer(record)
-      // שמירה ב-Firestore כגיבוי נוסף
-      saveFeedback(record as Record<string, unknown>)
-        .then((firestoreId) => {
-          setSavedFeedbacks((prev) =>
-            prev.map((r) => r.id === record.id ? { ...r, _firestoreId: firestoreId } : r)
-          )
-        })
-        .catch(() => {
-          // Firebase לא זמין — EC2 ו-localStorage שומרים את הנתונים
-        })
     }
   }
 
