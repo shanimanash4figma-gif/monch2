@@ -1,0 +1,7 @@
+{
+  "name": "Monch S1 – Handoff Generator",
+  "id": "monch-s1-handoff",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"]
+}
